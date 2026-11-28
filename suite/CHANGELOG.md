@@ -4,6 +4,21 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-11-28
+
+Topbar desktop có breadcrumb, không còn dải màu workspace.
+
+### Added
+- `.s-topbar .s-breadcrumb`: một dòng, căn giữa theo chiều dọc, không margin. Mục cuối đậm và cắt bằng "…" khi dài. Ẩn dưới 1024px.
+- Từ 1024px, `.s-topbar__title` ẩn khi topbar có `.s-breadcrumb`.
+- Demo: sơ đồ topbar desktop (breadcrumb, chuông, chọn pháp nhân, avatar).
+
+### Changed
+- Bóng của theme sáng (`default`, và `evergreen` kế thừa) chuyển từ nâu ấm `#282014` sang màu trung tính `#0f172a` cho `--shadow-sm`, `--shadow-md` và `--shadow-lg`.
+
+### Removed
+- Dải màu workspace trên topbar (`--product-strip`). `data-product` chỉ còn đặt `--product`.
+
 ## [0.4.1] — 2026-11-27
 
 Thanh tab ở đáy và topbar gọn cho điện thoại, dùng được ở mọi vùng, không chỉ cổng tự phục vụ.

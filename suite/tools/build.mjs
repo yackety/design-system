@@ -166,7 +166,7 @@ function baseCss() {
   return banner('base tokens') + [
     `:root {\n${decls(base.tokens)}\n  --product: var(--primary);\n}`,
     ...Object.entries(base.density).map(([id, v]) => `[data-density="${id}"] {\n${decls(v)}\n}`),
-    products.map((p) => `[data-product="${p}"] { --product: var(--product-${p}); --product-strip: var(--product-${p}); }`).join('\n'),
+    products.map((p) => `[data-product="${p}"] { --product: var(--product-${p}); }`).join('\n'),
     `@media (prefers-reduced-motion: reduce) {\n  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-reveal: 0ms; --stagger: 0ms; }\n}`,
   ].join('\n\n') + '\n';
 }

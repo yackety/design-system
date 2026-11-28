@@ -112,7 +112,7 @@ Thuộc tính trên `<html>`:
 |---|---|---|
 | `data-theme` | `light` · `dark`. **Không đặt = `defaultMode` của theme** (`default` là tối). Design system không tự theo hệ điều hành: user chọn "Theo hệ thống" thì `ThemeService` đọc `matchMedia` rồi đặt `data-theme` | `ThemeService` |
 | `data-density` | `comfortable` · `compact` (không đặt = mặc định của theme) | `ThemeService` |
-| `data-product` | `crm` · `erp` · `hrm` · `dms` · `bi` · `wf`: đổi `--product` và hiện dải màu trên topbar | Layout của workspace |
+| `data-product` | `crm` · `erp` · `hrm` · `dms` · `bi` · `wf`: đổi `--product` | Layout của workspace |
 | `data-brand` | id theme | Chỉ dùng với `themes.all.css` (demo, console xem trước) |
 
 **Tailwind v4** (tùy chọn, chỉ dùng cho bố cục): `@import "tailwindcss"; @import "@suite/design-system/tailwind.css";`. Bảng màu của Tailwind bị xóa, chỉ còn màu của Suite.
@@ -156,8 +156,19 @@ Sidebar luôn có **đủ các vùng**. Mở một trang không bao giờ làm m
 - Mục của thanh tab: `svg.s-ico` + `span` nhãn ngắn (1–2 từ). Mục đang mở có `aria-current="page"`. Thanh tab có `pill()`.
 - Thanh tab và sidebar lấy từ **cùng một** danh sách menu. Thanh tab chỉ là vài mục được chọn ra, không phải một menu thứ hai.
 - Có `.s-bottom-nav__more` thì nút ☰ trên topbar tự ẩn. Từ 768px đến 1023px không có thanh tab, nên ☰ vẫn hiện.
-- `.s-topbar__back` (nút icon quay lại) chỉ hiện dưới 1024px, ở trang chi tiết, và thay chỗ của ☰. Desktop dùng breadcrumb.
-- Topbar không chứa nút chữ. Đổi pháp nhân, giao diện và đăng xuất nằm trong menu của `button.s-user-menu`. Menu đó là `.s-menu` có `.s-menu__head` (avatar, tên, email) ở trên cùng. Dưới 768px nút chỉ còn avatar.
+- `.s-topbar__back` (nút icon quay lại) chỉ hiện dưới 1024px, ở trang chi tiết, và thay chỗ của ☰.
+- Từ 1024px, breadcrumb nằm **trong topbar** (`.s-topbar .s-breadcrumb`): một dòng, mục cuối đậm và cắt bằng "…" khi dài. `.s-topbar__title` ẩn khi topbar có breadcrumb. Dưới 1024px breadcrumb trong topbar ẩn và topbar hiện tên trang. `.s-breadcrumb` trong page head chỉ dùng cho trang không có topbar.
+- Topbar không chứa nút chữ. Dưới 1024px, đổi pháp nhân nằm trong menu của `button.s-user-menu`. Từ 1024px, đổi pháp nhân là một `.s-select` trên topbar, sau chuông và trước avatar. Menu avatar là `.s-menu` có `.s-menu__head` (avatar, tên, email, và tên pháp nhân) ở trên cùng. Dưới 768px nút chỉ còn avatar. Chỉ một pháp nhân thì không hiện bộ chọn.
+
+**Từ 1024px:**
+
+```
+header.s-topbar
+  nav.s-breadcrumb       tên vùng › tên trang
+  button                 chuông
+  .s-select              pháp nhân (ẩn khi chỉ có một)
+  button.s-user-menu     avatar
+```
 - `.s-page-actions` tự nằm trên thanh tab.
 - `.s-shell--self-service` vẫn hoạt động như trước. Từ 0.4.1, mọi shell có `.s-bottom-nav` đều được chừa chỗ ở dưới.
 

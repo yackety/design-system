@@ -415,6 +415,17 @@
       </section>
 
       <section id="navigation" class="s-stack">
+        <div class="s-section-label">Topbar desktop (từ 1024px): breadcrumb trong topbar, chuông, chọn pháp nhân, avatar. Dưới 1024px breadcrumb ẩn và hiện tên trang.</div>
+        <header class="s-topbar" style="position:static">
+          <nav class="s-breadcrumb" aria-label="Breadcrumb"><a href="#navigation">Cài đặt</a><span aria-hidden="true">›</span><span>Tổ chức — sơ đồ đơn vị của công ty dùng để kiểm tra cắt chữ khi tên trang dài</span></nav>
+          <div class="s-topbar__title">Tổ chức</div>
+          <div class="s-topbar__spacer"></div>
+          <button class="s-btn s-btn--ghost s-btn--icon" type="button" aria-label="Thông báo"><svg class="s-ico"><use href="#i-bell"/></svg></button>
+          <div style="flex:none; width:14rem"><button type="button" class="s-select" aria-haspopup="listbox" aria-expanded="false"><span class="s-select__value">Công ty TNHH Demo</span></button></div>
+          <button class="s-user-menu" type="button" aria-haspopup="menu" aria-expanded="false">
+            <span class="s-avatar">LA</span><span class="s-user-menu__name">Lan Anh</span><svg class="s-ico s-ico--sm"><use href="#i-chevron"/></svg>
+          </button>
+        </header>
         <div class="s-section-label">Điều hướng và cây: .s-split (cây trái, chi tiết phải) · .s-tree · .s-list (đi sâu từng cấp trên điện thoại)</div>
         <div class="s-split">
           <div class="s-card s-split__aside">
