@@ -289,7 +289,7 @@
             <table class="s-table s-table--stack">
               <thead><tr>
                 <th class="s-col-select"><span class="s-sr-only">Chọn</span></th>
-                <th><button class="s-sort" aria-sort="ascending">Họ tên</button></th>
+                <th aria-sort="ascending"><button class="s-sort" type="button">Họ tên</button></th>
                 <th>Phòng ban</th><th>Hợp đồng</th><th class="is-num" data-priority="2">Lương cơ bản</th><th data-priority="3">Ngày vào làm</th><th>Trạng thái</th>
               </tr></thead>
               <tbody id="rows"></tbody>
@@ -672,7 +672,7 @@ provideRouter(routes, withViewTransitions({ skipInitialTransition: true }))
     b.addEventListener('click', function () { b.parentElement.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); });
   });
   document.querySelectorAll('.s-sort').forEach(function (b) {
-    b.addEventListener('click', function () { b.setAttribute('aria-sort', b.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending'); });
+    b.addEventListener('click', function () { var th = b.closest('th'); th.setAttribute('aria-sort', th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending'); });
   });
 
   function toast(text) {

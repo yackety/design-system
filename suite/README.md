@@ -207,6 +207,7 @@ Quy tắc:
   - Dưới 1024px, sidebar thành drawer.
   - Dưới 768px, dialog thành bottom sheet có tay nắm, và cổng tự phục vụ có thanh tab nổi ở đáy.
   - Bảng `.s-table--stack` thành thẻ khi khung hẹp hơn 640px.
+  - Cột sắp xếp: `aria-sort` đặt trên `<th>`, nút `button.s-sort` nằm bên trong (`<th aria-sort="ascending"><button class="s-sort">…</button></th>`). Không đặt `aria-sort` trên nút.
 - **Trang đăng nhập** dùng `.s-auth`:
   - Một cột, card ở giữa, logo phía trên.
   - Nút submit rộng hết card và **không bị vô hiệu hóa**: kiểm tra lỗi khi submit.

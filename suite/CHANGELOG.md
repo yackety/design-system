@@ -4,6 +4,14 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.5.2] — 2026-11-29
+
+### Fixed
+- Mũi tên sắp xếp của bảng vẽ theo `th[aria-sort] > .s-sort`. ARIA chỉ cho `aria-sort` trên `columnheader`; đặt trên `button.s-sort` thì axe báo `aria-allowed-attr` (critical). Markup đúng: `<th aria-sort="ascending"><button class="s-sort">…</button></th>`. Demo đã đổi theo.
+
+### Deprecated
+- `.s-sort[aria-sort]` (đặt `aria-sort` trên nút). Vẫn chạy ở 0.5.x, sẽ bỏ ở 0.6.0.
+
 ## [0.5.1] — 2026-11-29
 
 ### Fixed
