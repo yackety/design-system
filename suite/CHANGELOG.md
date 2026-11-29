@@ -4,6 +4,11 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.5.1] — 2026-11-29
+
+### Fixed
+- Dưới 768px, `.s-page-actions` trong page head kính (`.s-page-head.s-card--glass`) bị neo vào page head thay vì đáy màn hình, nằm dưới topbar và không bấm được. `backdrop-filter` của page head biến nó thành containing block cho con `position: fixed`. Page head có `.s-page-actions` giờ bỏ blur dưới 768px (vẫn giữ màu kính).
+
 ## [0.5.0] — 2026-11-28
 
 Topbar desktop có breadcrumb, không còn dải màu workspace.
