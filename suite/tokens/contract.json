@@ -2,7 +2,7 @@
   "$comment": "Hợp đồng token của Suite, bản 2. Ba tầng: (1) token ngữ nghĩa theo chế độ sáng/tối (color, paint, modeTokens), (2) token của theme (themeTokens), (3) component token (componentTokens) lấy giá trị từ một style preset trong base.json. Component CSS chỉ dùng token có trong file này.",
   "version": 2,
   "modes": ["light", "dark"],
-  "styles": ["flat", "glass"],
+  "styles": ["flat", "glass", "soft"],
   "color": [
     { "name": "bg", "group": "surface", "usage": "Màu nền trang. Phải đặc (không alpha). Nền thật của trang là paint `backdrop`." },
     { "name": "surface", "group": "surface", "alpha": true, "usage": "Nền của bề mặt chứa dữ liệu: card, bảng, form. Kiểu glass: gần đặc (~92%), không blur." },

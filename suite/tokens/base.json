@@ -5,7 +5,8 @@
     { "family": "Be Vietnam Pro", "note": "Mặc định. Đủ dấu tiếng Việt, số tabular." },
     { "family": "Inter", "note": "Đủ dấu tiếng Việt từ bản 4." },
     { "family": "Roboto", "note": "Đủ dấu tiếng Việt." },
-    { "family": "Noto Sans", "note": "Đủ dấu tiếng Việt, phù hợp khách hàng khối nhà nước." }
+    { "family": "Noto Sans", "note": "Đủ dấu tiếng Việt, phù hợp khách hàng khối nhà nước." },
+    { "family": "Plus Jakarta Sans", "note": "Đủ dấu tiếng Việt (Google Fonts có subset vietnamese). Sans hình học, dùng thay Urbanist (không có dấu tiếng Việt) cho theme pulso." }
   ],
   "tokens": {
     "fs-xs": "12px",
@@ -75,7 +76,7 @@
     }
   },
   "styles": {
-    "$comment": "Style preset: giá trị component token cho mỗi kiểu giao diện. Theme chọn một preset bằng `style` và có thể ghi đè từng token trong `components`. Muốn có kiểu giao diện mới thì thêm một preset ở đây (minor), không sửa CSS component.",
+    "$comment": "Style preset: giá trị component token cho mỗi kiểu giao diện. Theme chọn một preset bằng `style` và có thể ghi đè từng token trong `components`. Muốn có kiểu giao diện mới thì thêm một preset ở đây (minor), không sửa CSS component. flat: phẳng, dính mép. glass: kính, nổi. soft (dựng từ Pulso): đặc, không kính, sidebar nổi bo tròn, card bo lớn bóng mềm, tab viên thuốc, mục menu đang chọn tô primary.",
     "flat": {
       "body-fw": "400",
       "shell-inset": "0px",
@@ -137,6 +138,38 @@
       "nav-active-bg": "var(--surface-3)",
       "nav-active-fg": "var(--fg)",
       "nav-active-shadow": "inset 0 1px 0 var(--rim), inset 0 0 0 1px var(--border)",
+      "table-head-bg": "transparent",
+      "badge-radius": "var(--radius-full)"
+    },
+    "soft": {
+      "body-fw": "500",
+      "shell-inset": "12px",
+      "sidebar-bg": "var(--surface)",
+      "sidebar-radius": "var(--radius-xl)",
+      "sidebar-border": "0 solid transparent",
+      "sidebar-shadow": "inset 0 0 0 1px var(--border), var(--shadow-sm)",
+      "topbar-bg": "var(--bg)",
+      "topbar-radius": "var(--radius-lg)",
+      "topbar-border": "0 solid transparent",
+      "topbar-shadow": "none",
+      "card-bg": "var(--surface)",
+      "card-border": "0 solid transparent",
+      "card-shadow": "inset 0 0 0 1px var(--border), var(--shadow-sm)",
+      "card-glass-bg": "var(--surface)",
+      "btn-bg": "var(--surface)",
+      "btn-border": "var(--border)",
+      "btn-primary-shadow": "none",
+      "input-bg": "var(--surface)",
+      "tabs-bg": "var(--surface-2)",
+      "tabs-pad": "4px",
+      "tabs-border": "0 solid transparent",
+      "tab-radius": "var(--radius-full)",
+      "tab-active-bg": "var(--surface)",
+      "tab-active-fg": "var(--fg)",
+      "tab-indicator": "transparent",
+      "nav-active-bg": "var(--primary-fill)",
+      "nav-active-fg": "var(--primary-fg)",
+      "nav-active-shadow": "none",
       "table-head-bg": "transparent",
       "badge-radius": "var(--radius-full)"
     }

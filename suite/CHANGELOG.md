@@ -4,6 +4,12 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+### Added
+- Style preset `soft` (đặc, không kính): sidebar nổi bo tròn, card bo lớn với bóng mềm, tab dạng viên thuốc, mục menu đang chọn tô `primary-fill`, topbar nền `bg`.
+- Theme `pulso` (style `soft`, mặc định sáng), dựng từ template Pulso: nền kem `#eeeeea`, chữ đen mực, chanh `#d6f163` và cam `#f2884b`, bo góc 8/13/26/32px. Chế độ sáng: nút chính đen chữ chanh, vì chanh trên nền kem không đạt 3:1 cho checkbox, vòng focus và gạch chỉ báo. Chế độ tối: nút chính chanh chữ đen. Đạt 86/86 cặp tương phản.
+- `Plus Jakarta Sans` vào `fontWhitelist` (có subset tiếng Việt). Pulso gốc dùng Urbanist, không có dấu tiếng Việt.
+- `new-theme --style soft` kế thừa `pulso`.
+
 ## [0.10.0] — 2026-12-01
 
 ### Added
