@@ -11,18 +11,73 @@
 }
 .s-calendar__weekdays { color: var(--muted); font-size: var(--fs-xs); font-weight: var(--fw-semibold); text-align: center; }
 .s-calendar__day {
+  position: relative;
   display: flex; align-items: center; justify-content: center;
   min-height: 36px; min-width: 0;
   border: 1px solid transparent; border-radius: var(--radius-sm);
   background: none; color: var(--fg); font: inherit; cursor: pointer;
 }
-.s-calendar__day:hover { background: var(--surface-2); }
-.s-calendar__day.is-outside { color: var(--muted); }
-.s-calendar__day.is-today { border-color: var(--primary); color: var(--primary-text); font-weight: var(--fw-semibold); }
-.s-calendar__day.is-selected, .s-calendar__day[aria-selected="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+.s-calendar__day:hover:not(:disabled):not(.is-disabled) {
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+.s-calendar__day.is-today { outline: 2px solid var(--primary); outline-offset: -3px; font-weight: var(--fw-semibold); }
+.s-calendar__day.is-selected, .s-calendar__day[aria-selected="true"] {
+  background: var(--primary); border-color: var(--primary); color: var(--primary-fg); box-shadow: none; outline: none;
+}
 .s-calendar__day.is-in-range { background: var(--primary-soft); color: var(--primary-text); }
-.s-calendar__day.is-holiday { color: var(--danger); }
-.s-calendar__day.is-holiday.is-selected { color: var(--primary-fg); }
+.s-calendar__day.is-holiday { background: var(--danger); color: var(--danger-fg); font-weight: var(--fw-semibold); }
+.s-calendar__day.is-compensatory {
+  background: var(--warning-soft); color: var(--warning); font-weight: var(--fw-semibold);
+  box-shadow: inset 0 0 0 2px var(--warning);
+}
+.s-calendar__day.is-swap-off {
+  background: var(--info-soft); color: var(--info); font-weight: var(--fw-semibold);
+  border-style: dashed; border-color: var(--info);
+}
+.s-calendar__day.is-makeup {
+  background: var(--success-soft); color: var(--success); font-weight: var(--fw-semibold);
+  border-color: var(--success); border-width: 2px;
+}
+/* Accent and danger are both warm in the default theme, so a solid fill reads as the same red.
+   Stripes keep the company day distinct from a public holiday. */
+.s-calendar__day.is-company-off {
+  background: repeating-linear-gradient(-45deg, var(--card-bg) 0 3px, color-mix(in srgb, var(--accent) 70%, var(--card-bg)) 3px 6px);
+  color: var(--accent); font-weight: var(--fw-semibold);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.s-calendar__day.is-weekly-rest { background: var(--surface-2); color: var(--muted); }
+/* Morning paints the top half, afternoon the bottom half. The mark sits behind the number. */
+.s-calendar__day.is-morning,
+.s-calendar__day.is-afternoon {
+  background: var(--card-bg); color: var(--fg); font-weight: var(--fw-semibold);
+  isolation: isolate; overflow: hidden;
+}
+.s-calendar__day.is-morning::after,
+.s-calendar__day.is-afternoon::after {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; height: 50%;
+  border-radius: 0; background: var(--primary); pointer-events: none;
+}
+/* The edge toward the middle of the day is straight. The outer edge follows the cell. */
+.s-calendar__day.is-morning::after { top: 0; }
+.s-calendar__day.is-afternoon::after { bottom: 0; }
+.s-calendar__day.is-selected::after,
+.s-calendar__day.is-outside::after { content: none; }
+.s-calendar__day.is-half:not(.is-morning):not(.is-afternoon) { box-shadow: inset 0 -3px 0 var(--primary); }
+/* Days that belong to the neighbouring month stay quiet so each month reads as its own block. */
+.s-calendar__day.is-outside:not(.is-selected):not(.is-in-range) { color: var(--muted); background: none; }
+.s-calendar__day.is-holiday.is-selected,
+.s-calendar__day.is-compensatory.is-selected,
+.s-calendar__day.is-swap-off.is-selected,
+.s-calendar__day.is-makeup.is-selected,
+.s-calendar__day.is-company-off.is-selected,
+.s-calendar__day.is-weekly-rest.is-selected,
+.s-calendar__day.is-holiday[aria-selected="true"],
+.s-calendar__day.is-compensatory[aria-selected="true"],
+.s-calendar__day.is-swap-off[aria-selected="true"],
+.s-calendar__day.is-makeup[aria-selected="true"],
+.s-calendar__day.is-company-off[aria-selected="true"],
+.s-calendar__day.is-weekly-rest[aria-selected="true"] { background: var(--primary); color: var(--primary-fg); box-shadow: none; }
 .s-calendar__day:disabled, .s-calendar__day.is-disabled { color: var(--muted); background: none; cursor: not-allowed; text-decoration: line-through; }
 .s-calendar__agenda { display: none; list-style: none; margin: 0; padding: 0; }
 .s-calendar__agenda li {
@@ -34,6 +89,69 @@
   .s-calendar__month { display: none; }
   .s-calendar__agenda { display: block; }
 }
+/* Twelve months on one page: shorter cells for a mouse, full touch size for a finger. */
+.s-calendar--board .s-calendar__day { min-height: 2rem; }
+.s-calendar--board .s-calendar__title { font-size: var(--fs-sm); }
 @media (pointer: coarse) {
-  .s-calendar__day { min-height: var(--touch-min); }
+  .s-calendar__day, .s-calendar--board .s-calendar__day { min-height: var(--touch-min); }
+}
+/* Keep the month grid on a phone when the page also shows its own agenda. */
+.s-calendar--month .s-calendar__month { display: block; }
+.s-calendar--month .s-calendar__agenda { display: none; }
+.s-calendar-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; }
+.s-calendar-legend__item { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--fg-2); font-size: var(--fs-sm); }
+.s-calendar-legend__swatch { width: 0.75rem; height: 0.75rem; border-radius: var(--radius-full); background: var(--fg); }
+.s-calendar-legend__swatch.is-holiday { background: var(--danger); }
+.s-calendar-legend__swatch.is-compensatory { background: var(--warning-soft); box-shadow: inset 0 0 0 2px var(--warning); }
+.s-calendar-legend__swatch.is-swap-off { background: var(--info-soft); border: 1.5px dashed var(--info); }
+.s-calendar-legend__swatch.is-makeup { background: var(--success-soft); box-shadow: inset 0 0 0 2px var(--success); }
+.s-calendar-legend__swatch.is-company-off {
+  background: repeating-linear-gradient(-45deg, var(--card-bg) 0 2px, var(--accent) 2px 4px);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.s-calendar-legend__swatch.is-weekly-rest { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
+.s-calendar-legend__swatch.is-morning { background: linear-gradient(to bottom, var(--primary) 50%, var(--card-bg) 50%); box-shadow: inset 0 0 0 1px var(--border); }
+.s-calendar-legend__swatch.is-afternoon { background: linear-gradient(to bottom, var(--card-bg) 50%, var(--primary) 50%); box-shadow: inset 0 0 0 1px var(--border); }
+.s-calendar-legend__swatch.is-half { background: var(--surface); box-shadow: inset 0 -3px 0 var(--primary), inset 0 0 0 1px var(--border); }
+/* One row per weekday: a short name and the four part choices. */
+.s-calendar-weekform { display: flex; flex-direction: column; gap: 2px; }
+.s-calendar-weekform__row {
+  display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: center; gap: var(--space-2);
+}
+.s-calendar-weekform__day { color: var(--fg-2); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+/* Seven days of the company work week, same language as the month grid. */
+.s-calendar-week {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px;
+  margin: 0; padding: 0; list-style: none;
+}
+.s-calendar-week li {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 44px; min-width: 0; padding: var(--space-1);
+  border-radius: var(--radius-sm); background: var(--surface); color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--border);
+  font-size: var(--fs-xs); text-align: center;
+}
+.s-calendar-week li.is-off { background: var(--surface-2); color: var(--muted); box-shadow: none; }
+.s-calendar-week li.is-morning { background: linear-gradient(to bottom, var(--primary) 50%, var(--card-bg) 50%); }
+.s-calendar-week li.is-afternoon { background: linear-gradient(to bottom, var(--card-bg) 50%, var(--primary) 50%); }
+.s-calendar-week__part { font-weight: var(--fw-semibold); }
+/* Standard workdays for the twelve months of a year. */
+.s-calendar-standard {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2);
+  margin: 0; padding: 0; list-style: none;
+}
+.s-calendar-standard li {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: var(--space-2); border-radius: var(--radius-sm); background: var(--surface-2);
+}
+.s-calendar-standard__label { color: var(--muted); font-size: var(--fs-xs); }
+.s-calendar-standard__days { font-size: var(--fs-lg); font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
+@media (min-width: 640px) {
+  .s-calendar-standard { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+  .s-calendar-standard { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .s-calendar-standard { grid-template-columns: repeat(12, minmax(0, 1fr)); }
 }
