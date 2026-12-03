@@ -24,6 +24,8 @@
 .s-btn--link:hover { background: none; text-decoration: underline; }
 .s-btn--sm { min-height: var(--control-h-sm); padding: 0 var(--control-px); font-size: var(--fs-sm); border-radius: calc(var(--radius-md) - 2px); }
 .s-btn--lg { min-height: var(--control-h-lg); padding: 0 calc(var(--control-px) + 10px); font-size: var(--fs-md); border-radius: calc(var(--radius-md) + 3px); }
+/* The one action of a phone screen (check-in): at least 56px tall, whatever the density. */
+.s-btn--xl { min-height: 56px; padding: 0 calc(var(--control-px) + 12px); font-size: var(--fs-lg); border-radius: calc(var(--radius-md) + 4px); }
 .s-btn--block { display: flex; width: 100%; }
 .s-btn--icon { padding: 0; width: calc(var(--control-h) + 2px); }
 .s-btn--icon.s-btn--sm { width: var(--control-h-sm); }
@@ -39,5 +41,8 @@
 @keyframes s-spin { to { transform: rotate(360deg); } }
 @media (pointer: coarse) {
   .s-btn, .s-btn--sm { min-height: max(var(--control-h), var(--touch-min)); }
+  /* The larger sizes keep their height on a touch screen (the rule above used to shrink them). */
+  .s-btn--lg { min-height: max(var(--control-h-lg), var(--touch-min)); }
+  .s-btn--xl { min-height: 56px; }
   .s-btn--icon, .s-btn--icon.s-btn--sm { width: max(var(--control-h), var(--touch-min)); }
 }

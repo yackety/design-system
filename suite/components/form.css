@@ -72,3 +72,20 @@ button.s-select { display: flex; align-items: center; gap: var(--space-2); }
   .s-input, .s-select, .s-textarea { font-size: 16px; }
   .s-input, .s-select { min-height: max(var(--control-h), var(--touch-min)); }
 }
+
+/* Segmented choice: one of several short options, for example a work-day part. */
+.s-choice {
+  display: flex; flex-wrap: wrap; gap: 2px; padding: 2px; min-width: 0;
+  border-radius: var(--radius-md); background: var(--surface-2);
+}
+.s-choice__option { position: relative; flex: 1 1 4.5rem; min-width: 0; }
+.s-choice__option input {
+  position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer;
+}
+.s-choice__option span {
+  display: flex; align-items: center; justify-content: center; min-height: var(--touch-min);
+  padding: 0 var(--space-2); border-radius: calc(var(--radius-md) - 2px);
+  color: var(--fg-2); font-size: var(--fs-sm); font-weight: var(--fw-semibold); text-align: center;
+}
+.s-choice__option:has(input:checked) span { background: var(--primary-fill); color: var(--primary-fg); }
+.s-choice__option:has(input:focus-visible) span { outline: 2px solid var(--focus); outline-offset: 2px; }

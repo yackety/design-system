@@ -96,7 +96,7 @@
   position: sticky; top: var(--shell-inset); z-index: var(--z-sticky); min-height: var(--topbar-h);
   display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-4) 0 var(--space-5);
   background: var(--topbar-bg); border-bottom: var(--topbar-border); border-radius: var(--topbar-radius);
-  box-shadow: inset 0 3px 0 var(--product-strip, transparent), var(--topbar-shadow);
+  box-shadow: var(--topbar-shadow);
   -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
 }
 .s-topbar__title { font-weight: var(--fw-semibold); font-size: var(--fs-lg); letter-spacing: -0.01em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -139,24 +139,51 @@
 .s-page-head p { color: var(--fg-2); margin-top: var(--space-2); max-width: 70ch; }
 .s-page-head__eyebrow { font-size: var(--fs-xs); color: var(--muted); font-weight: var(--fw-semibold); margin-bottom: 6px; }
 .s-page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+/* A page without actions shows no empty floating bar. */
+.s-page-actions:empty { display: none; }
 /* Phones: the page actions become a floating bar at the bottom of the viewport (sticky inside the page head
    could never reach the viewport bottom). Content gets room so the bar never covers the last row. */
 @media (max-width: 767px) {
   .s-page-actions {
-    position: fixed; z-index: var(--z-sticky); flex-wrap: nowrap;
+    position: fixed; z-index: var(--z-sticky); flex-wrap: wrap; align-items: stretch;
     left: max(var(--shell-inset), 8px); right: max(var(--shell-inset), 8px); bottom: calc(max(var(--shell-inset), 8px) + env(safe-area-inset-bottom));
     padding: 8px; border-radius: var(--radius-lg);
     background: var(--surface-raised); -webkit-backdrop-filter: var(--blur-overlay); backdrop-filter: var(--blur-overlay);
     box-shadow: inset 0 1px 0 var(--rim), 0 0 0 1px var(--border), var(--shadow-md);
   }
-  .s-page-actions > .s-btn { flex: 1; }
-  .s-content:has(.s-page-actions) { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  /* Two labels a row. The flex item is the host (suite-button), and the inner .s-btn fills it.
+     Long Vietnamese actions wrap inside the button instead of overflowing the screen.
+     A single action still grows to the full bar. */
+  .s-page-actions > * { flex: 1 1 calc(50% - var(--space-2)); min-width: 0; display: flex; }
+  .s-page-actions .s-btn {
+    flex: 1; width: 100%; min-width: 0;
+    white-space: normal; line-height: 1.2; text-align: center; padding: var(--space-2);
+  }
+  /* backdrop-filter (like filter and transform) makes an element the containing block of its position: fixed
+     descendants, so a glass page head would pin the bar to itself, under the topbar. On phones a page head that
+     holds the actions keeps its glass colour without the blur. */
+  .s-page-head:has(.s-page-actions) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .s-content:has(.s-page-actions) { padding-bottom: calc(148px + env(safe-area-inset-bottom)); }
   .s-shell--self-service .s-page-actions { bottom: calc(max(var(--shell-inset), 8px) + 72px + env(safe-area-inset-bottom)); }
-  .s-shell--self-service .s-content:has(.s-page-actions) { padding-bottom: calc(168px + env(safe-area-inset-bottom)); }
+  .s-shell--self-service .s-content:has(.s-page-actions) { padding-bottom: calc(220px + env(safe-area-inset-bottom)); }
 }
 .s-breadcrumb { display: flex; gap: var(--space-2); font-size: var(--fs-sm); color: var(--muted); margin-bottom: var(--space-1); flex-wrap: wrap; }
 .s-breadcrumb a { color: inherit; text-decoration: none; }
 .s-breadcrumb a:hover { color: var(--fg); }
+/* Breadcrumb in the topbar (desktop). One line, last item truncates. Hidden below 1024px.
+   The page-head breadcrumb keeps the wrapping rules above and is for pages without a topbar. */
+.s-topbar .s-breadcrumb { flex-wrap: nowrap; align-items: center; margin: 0; min-width: 0; overflow: hidden; }
+.s-topbar .s-breadcrumb > * { flex: none; }
+.s-topbar .s-breadcrumb > :last-child {
+  flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-weight: var(--fw-semibold); color: var(--fg);
+}
+@media (max-width: 1023px) {
+  .s-topbar .s-breadcrumb { display: none; }
+}
+@media (min-width: 1024px) {
+  .s-topbar:has(.s-breadcrumb) .s-topbar__title { display: none; }
+}
 
 .s-bottom-nav { display: none; }
 .s-scrim { display: none; }
@@ -184,7 +211,7 @@
   .s-shell--self-service .s-content,
   .s-shell:has(> .s-bottom-nav) .s-content { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   .s-shell:has(> .s-bottom-nav) .s-page-actions { bottom: calc(max(var(--shell-inset), 8px) + 72px + env(safe-area-inset-bottom)); }
-  .s-shell:has(> .s-bottom-nav) .s-content:has(.s-page-actions) { padding-bottom: calc(168px + env(safe-area-inset-bottom)); }
+  .s-shell:has(> .s-bottom-nav) .s-content:has(.s-page-actions) { padding-bottom: calc(220px + env(safe-area-inset-bottom)); }
   .s-shell:has(> .s-bottom-nav .s-bottom-nav__more) .s-menu-toggle { display: none; }
   .s-bottom-nav {
     display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px;

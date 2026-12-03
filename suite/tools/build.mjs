@@ -3,7 +3,7 @@
 //   node tools/build.mjs                      validate every theme and build dist/
 //   node tools/build.mjs new-theme --id acme --name "Acme" --primary "#0b6e4f"
 //        [--accent "#b45309"] [--radius 13] [--font "Inter"] [--density compact]
-//        [--extends default|classic] [--style glass|flat] [--mode dark|light]
+//        [--extends default|classic|pulso] [--style glass|flat|soft] [--mode dark|light]
 // Exit code 1 when a theme is incomplete or fails a contrast pair.
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync } from 'node:fs';
@@ -166,7 +166,7 @@ function baseCss() {
   return banner('base tokens') + [
     `:root {\n${decls(base.tokens)}\n  --product: var(--primary);\n}`,
     ...Object.entries(base.density).map(([id, v]) => `[data-density="${id}"] {\n${decls(v)}\n}`),
-    products.map((p) => `[data-product="${p}"] { --product: var(--product-${p}); --product-strip: var(--product-${p}); }`).join('\n'),
+    products.map((p) => `[data-product="${p}"] { --product: var(--product-${p}); }`).join('\n'),
     `@media (prefers-reduced-motion: reduce) {\n  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-reveal: 0ms; --stagger: 0ms; }\n}`,
   ].join('\n\n') + '\n';
 }
@@ -256,7 +256,7 @@ function newTheme(args) {
     id: opt.id,
     name: opt.name ?? opt.id,
     description: opt.description ?? `Theme của khách hàng ${opt.name ?? opt.id}.`,
-    extends: opt.extends ?? (opt.style === 'flat' ? 'classic' : 'default'),
+    extends: opt.extends ?? ({ flat: 'classic', soft: 'pulso' }[opt.style] ?? 'default'),
     ...(opt.style ? { style: opt.style } : {}),
     ...(opt.mode ? { defaultMode: opt.mode } : {}),
     ...(opt.density ? { density: opt.density } : {}),

@@ -21,8 +21,11 @@
 .s-table tbody tr:hover td:first-child { background: linear-gradient(var(--surface-2), var(--surface-2)), var(--card-bg); }
 .s-table tbody tr[aria-selected="true"] td:first-child { background: linear-gradient(var(--primary-soft), var(--primary-soft)), var(--card-bg); }
 .s-sort { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-.s-sort[aria-sort="ascending"]::after { content: "↑"; }
-.s-sort[aria-sort="descending"]::after { content: "↓"; }
+/* The sort state lives on the column header (ARIA allows aria-sort only on columnheader/rowheader):
+   <th aria-sort="ascending"><button class="s-sort">…</button></th>.
+   The selectors on the button itself are deprecated (invalid ARIA) and will be removed in 0.6.0. */
+th[aria-sort="ascending"] > .s-sort::after, .s-sort[aria-sort="ascending"]::after { content: "↑"; }
+th[aria-sort="descending"] > .s-sort::after, .s-sort[aria-sort="descending"]::after { content: "↓"; }
 .s-cell { display: flex; align-items: center; gap: var(--space-3); }
 .s-cell b { display: block; font-weight: var(--fw-semibold); color: var(--fg); }
 .s-cell small { display: block; color: var(--muted); font-size: var(--fs-xs); }

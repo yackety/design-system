@@ -9,7 +9,7 @@ Theme mặc định được **dựng từ Halvo**:
 - sidebar và topbar nổi cách mép màn hình;
 - mặc định chế độ tối.
 
-Suite là **nền để dựng các design system khác** cho từng khách hàng. Mỗi khách hàng là một theme (có thể chọn kiểu kính hoặc phẳng), dùng chung một bộ CSS component, và đổi theme không cần build lại ứng dụng.
+Suite là **nền để dựng các design system khác** cho từng khách hàng. Mỗi khách hàng là một theme (có thể chọn kiểu kính, phẳng hoặc mềm), dùng chung một bộ CSS component, và đổi theme không cần build lại ứng dụng.
 
 > Bản 0.3.0. Chưa có công cụ release như `halvo/tools/release.py`.
 
@@ -18,7 +18,7 @@ Suite là **nền để dựng các design system khác** cho từng khách hàn
 | Tầng | Ai sửa | Gồm gì | Ở đâu |
 |---|---|---|---|
 | **Core** | Team design system | Hợp đồng token, thang chữ, khoảng cách, mật độ, chuyển động, CSS component | `tokens/contract.json`, `tokens/base.json` (`tokens`, `density`), `components/` |
-| **Style preset** | Team design system | Cách các component trông ra sao: kính hay phẳng, sidebar nổi hay dính mép, tab dạng pill hay gạch chân… Mỗi preset là một bộ giá trị **component token** | `tokens/base.json → styles` (`flat`, `glass`) |
+| **Style preset** | Team design system | Cách các component trông ra sao: kính hay phẳng, sidebar nổi hay dính mép, tab dạng pill hay gạch chân… Mỗi preset là một bộ giá trị **component token** | `tokens/base.json → styles` (`flat`, `glass`, `soft`) |
 | **Theme** | Vendor, cho từng khách hàng | Chọn preset (`style`), chế độ mặc định (`defaultMode`), màu cho cả 2 chế độ, nền trang (`backdrop`), font, bo góc, blur, mật độ. Có thể ghi đè từng component token | `themes/<id>.json` → `dist/themes/<id>.css` |
 | **Brand** | Admin của khách hàng, trên màn hình branding (làm sau) | `brand.primary`, `brand.accent`, bo góc, font | Dữ liệu tenant |
 
@@ -32,6 +32,7 @@ Theme có sẵn:
 | `evergreen` | glass | tối | Mẫu: kế thừa `default`, chỉ đổi màu thương hiệu, font, bo góc. Màu còn lại được suy ra |
 | `classic` | flat | sáng | Phẳng, xanh dương. Theme gốc của mọi theme phẳng |
 | `civic` | flat | sáng | Mẫu khối hành chính: navy, góc gần vuông, mật độ dày, Noto Sans |
+| `pulso` | soft | sáng | Dựng từ template Pulso: nền kem, đen mực, chanh và cam, bề mặt đặc, bo lớn, nút và tab viên thuốc, Plus Jakarta Sans. Theme gốc của mọi theme mềm |
 
 ## 2. Cấu trúc
 
@@ -41,7 +42,7 @@ suite/
 ├─ tokens/
 │  ├─ contract.json        token bắt buộc (màu, paint, bóng, theme, component) + cặp tương phản phải đạt + "ground" để chồng alpha
 │  └─ base.json            token cố định, mật độ, font cho phép, style preset (flat, glass)
-├─ themes/*.json           default, evergreen (kính) · classic, civic (phẳng)
+├─ themes/*.json           default, evergreen (kính) · classic, civic (phẳng) · pulso (mềm)
 ├─ components/*.css        CSS component, tiền tố s- (s-btn, s-input, s-table, s-auth…), chỉ dùng token
 ├─ tools/
 │  ├─ build.mjs            build + kiểm tra + lệnh new-theme (Node, không cần cài package)
@@ -79,7 +80,7 @@ Token có alpha được chồng lên "ground" của nó trước khi đo tươn
 ## 4. Tạo theme cho khách hàng mới
 
 1. Chạy `new-theme` với màu thương hiệu.
-   - Mặc định theme mới kế thừa `default` (kính). Muốn kiểu phẳng thì thêm `--style flat` (kế thừa `classic`).
+   - Mặc định theme mới kế thừa `default` (kính). Muốn kiểu phẳng thì thêm `--style flat` (kế thừa `classic`), kiểu mềm thì `--style soft` (kế thừa `pulso`).
    - Công cụ tự suy ra cho cả 2 chế độ: `primary`, `primary-hi` (đỉnh gradient), `primary-hover`, `primary-fg`, `primary-soft`, `primary-text`, `focus`, `glow`, `chart-1` và `primary-fill`, sao cho đạt mọi cặp tương phản.
 2. Màu thương hiệu quá sáng (vàng, xanh lá mạ) sẽ bị làm đậm lên ở chế độ sáng, để nút và vòng focus vẫn nhìn rõ. Muốn màu sáng xuất hiện thì truyền màu đó vào `--accent`.
 3. Muốn chỉnh thêm, sửa `themes/<id>.json`:
@@ -112,7 +113,7 @@ Thuộc tính trên `<html>`:
 |---|---|---|
 | `data-theme` | `light` · `dark`. **Không đặt = `defaultMode` của theme** (`default` là tối). Design system không tự theo hệ điều hành: user chọn "Theo hệ thống" thì `ThemeService` đọc `matchMedia` rồi đặt `data-theme` | `ThemeService` |
 | `data-density` | `comfortable` · `compact` (không đặt = mặc định của theme) | `ThemeService` |
-| `data-product` | `crm` · `erp` · `hrm` · `dms` · `bi` · `wf`: đổi `--product` và hiện dải màu trên topbar | Layout của workspace |
+| `data-product` | `crm` · `erp` · `hrm` · `dms` · `bi` · `wf`: đổi `--product` | Layout của workspace |
 | `data-brand` | id theme | Chỉ dùng với `themes.all.css` (demo, console xem trước) |
 
 **Tailwind v4** (tùy chọn, chỉ dùng cho bố cục): `@import "tailwindcss"; @import "@suite/design-system/tailwind.css";`. Bảng màu của Tailwind bị xóa, chỉ còn màu của Suite.
@@ -156,8 +157,19 @@ Sidebar luôn có **đủ các vùng**. Mở một trang không bao giờ làm m
 - Mục của thanh tab: `svg.s-ico` + `span` nhãn ngắn (1–2 từ). Mục đang mở có `aria-current="page"`. Thanh tab có `pill()`.
 - Thanh tab và sidebar lấy từ **cùng một** danh sách menu. Thanh tab chỉ là vài mục được chọn ra, không phải một menu thứ hai.
 - Có `.s-bottom-nav__more` thì nút ☰ trên topbar tự ẩn. Từ 768px đến 1023px không có thanh tab, nên ☰ vẫn hiện.
-- `.s-topbar__back` (nút icon quay lại) chỉ hiện dưới 1024px, ở trang chi tiết, và thay chỗ của ☰. Desktop dùng breadcrumb.
-- Topbar không chứa nút chữ. Đổi pháp nhân, giao diện và đăng xuất nằm trong menu của `button.s-user-menu`. Menu đó là `.s-menu` có `.s-menu__head` (avatar, tên, email) ở trên cùng. Dưới 768px nút chỉ còn avatar.
+- `.s-topbar__back` (nút icon quay lại) chỉ hiện dưới 1024px, ở trang chi tiết, và thay chỗ của ☰.
+- Từ 1024px, breadcrumb nằm **trong topbar** (`.s-topbar .s-breadcrumb`): một dòng, mục cuối đậm và cắt bằng "…" khi dài. `.s-topbar__title` ẩn khi topbar có breadcrumb. Dưới 1024px breadcrumb trong topbar ẩn và topbar hiện tên trang. `.s-breadcrumb` trong page head chỉ dùng cho trang không có topbar.
+- Topbar không chứa nút chữ. Dưới 1024px, đổi pháp nhân nằm trong menu của `button.s-user-menu`. Từ 1024px, đổi pháp nhân là một `.s-select` trên topbar, sau chuông và trước avatar. Menu avatar là `.s-menu` có `.s-menu__head` (avatar, tên, email, và tên pháp nhân) ở trên cùng. Dưới 768px nút chỉ còn avatar. Chỉ một pháp nhân thì không hiện bộ chọn.
+
+**Từ 1024px:**
+
+```
+header.s-topbar
+  nav.s-breadcrumb       tên vùng › tên trang
+  button                 chuông
+  .s-select              pháp nhân (ẩn khi chỉ có một)
+  button.s-user-menu     avatar
+```
 - `.s-page-actions` tự nằm trên thanh tab.
 - `.s-shell--self-service` vẫn hoạt động như trước. Từ 0.4.1, mọi shell có `.s-bottom-nav` đều được chừa chỗ ở dưới.
 
@@ -196,6 +208,7 @@ Quy tắc:
   - Dưới 1024px, sidebar thành drawer.
   - Dưới 768px, dialog thành bottom sheet có tay nắm, và cổng tự phục vụ có thanh tab nổi ở đáy.
   - Bảng `.s-table--stack` thành thẻ khi khung hẹp hơn 640px.
+  - Cột sắp xếp: `aria-sort` đặt trên `<th>`, nút `button.s-sort` nằm bên trong (`<th aria-sort="ascending"><button class="s-sort">…</button></th>`). Không đặt `aria-sort` trên nút.
 - **Trang đăng nhập** dùng `.s-auth`:
   - Một cột, card ở giữa, logo phía trên.
   - Nút submit rộng hết card và **không bị vô hiệu hóa**: kiểm tra lỗi khi submit.

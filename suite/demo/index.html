@@ -6,7 +6,7 @@
 <title>Suite Design System</title>
 <!-- Demo only: products self-host their fonts. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="../dist/base.css">
 <link rel="stylesheet" href="../dist/themes.all.css">
 <link rel="stylesheet" href="../dist/components.css">
@@ -211,7 +211,7 @@
           <div class="s-row">
             <button class="s-btn s-btn--primary s-btn--sm">Duyệt</button>
             <button class="s-btn s-btn--sm">Từ chối</button>
-            <button class="s-btn s-btn--primary s-btn--lg">Chấm công vào</button>
+            <button class="s-btn s-btn--primary s-btn--xl s-btn--block">Chấm công vào</button>
             <button class="s-btn s-btn--primary" aria-busy="true">Đang lưu</button>
             <button class="s-btn" disabled>Không khả dụng</button>
             <button class="s-btn s-btn--icon" aria-label="Tìm kiếm"><svg class="s-ico"><use href="#i-search"/></svg></button>
@@ -289,7 +289,7 @@
             <table class="s-table s-table--stack">
               <thead><tr>
                 <th class="s-col-select"><span class="s-sr-only">Chọn</span></th>
-                <th><button class="s-sort" aria-sort="ascending">Họ tên</button></th>
+                <th aria-sort="ascending"><button class="s-sort" type="button">Họ tên</button></th>
                 <th>Phòng ban</th><th>Hợp đồng</th><th class="is-num" data-priority="2">Lương cơ bản</th><th data-priority="3">Ngày vào làm</th><th>Trạng thái</th>
               </tr></thead>
               <tbody id="rows"></tbody>
@@ -360,12 +360,29 @@
                 <button type="button" class="s-calendar__day is-today">26</button>
                 <button type="button" class="s-calendar__day is-disabled" disabled>29</button>
                 <button type="button" class="s-calendar__day is-holiday">30</button>
+                <button type="button" class="s-calendar__day is-weekly-rest">6</button>
+                <button type="button" class="s-calendar__day is-half">7</button>
               </div>
+            </div>
+            <div class="s-choice" role="radiogroup" aria-label="Thứ bảy" style="margin-top: var(--space-3)">
+              <label class="s-choice__option"><input type="radio" name="demo-sat" value="full" /><span>Cả ngày</span></label>
+              <label class="s-choice__option"><input type="radio" name="demo-sat" value="morning" checked /><span>Sáng</span></label>
+              <label class="s-choice__option"><input type="radio" name="demo-sat" value="afternoon" /><span>Chiều</span></label>
+              <label class="s-choice__option"><input type="radio" name="demo-sat" value="off" /><span>Nghỉ</span></label>
             </div>
             <ul class="s-calendar__agenda">
               <li><span>26/11 · Hôm nay</span><time>Họp giao ban</time></li>
               <li><span>30/11 · Nghỉ lễ</span><time>Ngày nghỉ</time></li>
             </ul>
+            <ol class="s-calendar-week" aria-label="Tuần làm việc" style="margin-top: var(--space-3)">
+              <li><span>T2</span><span class="s-calendar-week__part">Cả ngày</span></li>
+              <li><span>T3</span><span class="s-calendar-week__part">Cả ngày</span></li>
+              <li><span>T4</span><span class="s-calendar-week__part">Cả ngày</span></li>
+              <li><span>T5</span><span class="s-calendar-week__part">Cả ngày</span></li>
+              <li><span>T6</span><span class="s-calendar-week__part">Cả ngày</span></li>
+              <li class="is-half"><span>T7</span><span class="s-calendar-week__part">Sáng</span></li>
+              <li class="is-off"><span>CN</span><span class="s-calendar-week__part">Nghỉ</span></li>
+            </ol>
           </div>
         </div>
       </section>
@@ -415,6 +432,17 @@
       </section>
 
       <section id="navigation" class="s-stack">
+        <div class="s-section-label">Topbar desktop (từ 1024px): breadcrumb trong topbar, chuông, chọn pháp nhân, avatar. Dưới 1024px breadcrumb ẩn và hiện tên trang.</div>
+        <header class="s-topbar" style="position:static">
+          <nav class="s-breadcrumb" aria-label="Breadcrumb"><a href="#navigation">Cài đặt</a><span aria-hidden="true">›</span><span>Tổ chức — sơ đồ đơn vị của công ty dùng để kiểm tra cắt chữ khi tên trang dài</span></nav>
+          <div class="s-topbar__title">Tổ chức</div>
+          <div class="s-topbar__spacer"></div>
+          <button class="s-btn s-btn--ghost s-btn--icon" type="button" aria-label="Thông báo"><svg class="s-ico"><use href="#i-bell"/></svg></button>
+          <div style="flex:none; width:14rem"><button type="button" class="s-select" aria-haspopup="listbox" aria-expanded="false"><span class="s-select__value">Công ty TNHH Demo</span></button></div>
+          <button class="s-user-menu" type="button" aria-haspopup="menu" aria-expanded="false">
+            <span class="s-avatar">LA</span><span class="s-user-menu__name">Lan Anh</span><svg class="s-ico s-ico--sm"><use href="#i-chevron"/></svg>
+          </button>
+        </header>
         <div class="s-section-label">Điều hướng và cây: .s-split (cây trái, chi tiết phải) · .s-tree · .s-list (đi sâu từng cấp trên điện thoại)</div>
         <div class="s-split">
           <div class="s-card s-split__aside">
@@ -661,7 +689,7 @@ provideRouter(routes, withViewTransitions({ skipInitialTransition: true }))
     b.addEventListener('click', function () { b.parentElement.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); });
   });
   document.querySelectorAll('.s-sort').forEach(function (b) {
-    b.addEventListener('click', function () { b.setAttribute('aria-sort', b.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending'); });
+    b.addEventListener('click', function () { var th = b.closest('th'); th.setAttribute('aria-sort', th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending'); });
   });
 
   function toast(text) {

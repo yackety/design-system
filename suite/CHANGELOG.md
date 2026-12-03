@@ -4,6 +4,103 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+### Added
+- Style preset `soft` (đặc, không kính): sidebar nổi bo tròn, card bo lớn với bóng mềm, tab dạng viên thuốc, mục menu đang chọn tô `primary-fill`, topbar nền `bg`.
+- Theme `pulso` (style `soft`, mặc định sáng), dựng từ template Pulso: nền kem `#eeeeea`, chữ đen mực, chanh `#d6f163` và cam `#f2884b`, bo góc 8/13/26/32px. Chế độ sáng: nút chính đen chữ chanh, vì chanh trên nền kem không đạt 3:1 cho checkbox, vòng focus và gạch chỉ báo. Chế độ tối: nút chính chanh chữ đen. Đạt 86/86 cặp tương phản.
+- `Plus Jakarta Sans` vào `fontWhitelist` (có subset tiếng Việt). Pulso gốc dùng Urbanist, không có dấu tiếng Việt.
+- `new-theme --style soft` kế thừa `pulso`.
+
+## [0.10.0] — 2026-12-01
+
+### Added
+- `.s-btn--xl`: nút cao tối thiểu 56px cho hành động duy nhất của một màn hình điện thoại (chấm công), không đổi theo mật độ.
+
+### Fixed
+- Trên màn hình cảm ứng (`pointer: coarse`), `.s-btn--lg` không còn bị hạ về chiều cao nút thường.
+- `.s-page-actions` rỗng bị ẩn. Trên điện thoại, trang không có hành động không còn một thanh nổi trống ở đáy.
+
+## [0.9.4] — 2026-11-30
+
+### Fixed
+- Làm sáng không bo hai góc dưới. Làm chiều không bo hai góc trên. Cạnh giữa ô là đường thẳng. Cạnh ngoài vẫn theo bo góc của ô.
+
+## [0.9.3] — 2026-11-30
+
+### Changed
+- Khối làm sáng và làm chiều chỉ bo hai góc phía giữa ô ngày. Cạnh sát viền ô đi theo bo góc của ô.
+
+## [0.9.2] — 2026-11-30
+
+### Fixed
+- Nghỉ công ty kẻ sọc `accent` thay vì ô đặc. Theme mặc định có `accent` và `danger` cùng tông ấm, hai ô đặc trông như một màu.
+
+## [0.9.1] — 2026-11-30
+
+### Fixed
+- Làm sáng và làm chiều là một khối `primary` chiếm đúng nửa ô (trên hoặc dưới), nằm sau số ngày. Không còn dải màu cắt ngang đỉnh ô.
+- Làm bù dùng viền `success` kín ô. Bỏ bóng lồng bên trái, vì trên góc bo nó thành hình lưỡi liềm.
+
+## [0.9.0] — 2026-11-30
+
+### Added
+- `.s-calendar__day.is-morning` và `.is-afternoon`: nửa trên hoặc nửa dưới của ô tô `primary`, để ngày làm sáng và ngày làm chiều khác nhau.
+- `.s-calendar-weekform`: một hàng cho mỗi thứ, tên ngắn và bốn lựa chọn Cả ngày / Sáng / Chiều / Nghỉ.
+
+### Changed
+- Năm loại ngày trên lịch khác nhau bằng hình, không chỉ bằng nền nhạt: lễ là khối `danger`, nghỉ bù là viền `warning`, nghỉ hoán đổi là viền đứt `info`, làm bù là thanh `success` bên trái, nghỉ công ty là khối `accent`.
+
+## [0.8.0] — 2026-11-30
+
+### Added
+- `.s-calendar--board`: ô ngày thấp hơn (2rem) khi xem cả năm bằng chuột. Ngón tay vẫn giữ `--touch-min`.
+- `.s-calendar-week`: bảy ô thứ của tuần làm việc, cùng ngôn ngữ với lưới tháng (nghỉ lõm, nửa buổi có gạch `primary`).
+- `.s-calendar-standard`: công chuẩn mười hai tháng, 3 cột trên điện thoại và 12 cột từ 1280px.
+
+### Changed
+- Ô ngày lễ, nghỉ bù, nghỉ hoán đổi và làm bù dùng nền `*-soft` với chữ cùng màu trạng thái, để cả năm đọc được thành khối màu. Ngày nghỉ công ty viền `accent`. Ngày ngoài tháng không giữ các nền này. Hôm nay là viền `primary`, không đổi màu chữ.
+- Chú thích lịch bỏ chiều cao 44px của từng mục, vì đó không phải control.
+- Thanh hành động trên điện thoại xuống dòng, mỗi nút một nửa hàng. Flex đặt trên host của nút (không chỉ `.s-btn` trực tiếp) để nút Angular co được, chữ xuống dòng trong nút. Phần nội dung chừa 148px (220px khi có thanh tab) để hai hàng nút không đè nội dung.
+
+## [0.7.0] — 2026-11-29
+
+### Added
+- Ô lịch `.is-weekly-rest` (nền `surface-2`, chữ `muted`) và `.is-half` (gạch dưới `primary`) cho ngày nghỉ hằng tuần và ngày làm nửa buổi. Chú thích dùng cùng hai class trên `.s-calendar-legend__swatch`.
+- `.s-choice`: nhóm radio một hàng cho một lựa chọn ngắn (Cả ngày / Sáng / Chiều / Nghỉ). Mục đang chọn dùng `primary-fill` và `primary-fg`.
+
+## [0.6.0] — 2026-11-29
+
+### Added
+- Lịch năm: màu chữ cho 5 loại ngày (`.is-holiday`, `.is-compensatory`, `.is-swap-off`, `.is-makeup`, `.is-company-off`) và chú thích `.s-calendar-legend`.
+- `.s-calendar--month` giữ lưới tháng trên điện thoại, khi trang tự hiện danh sách agenda bên dưới.
+
+## [0.5.2] — 2026-11-29
+
+### Fixed
+- Mũi tên sắp xếp của bảng vẽ theo `th[aria-sort] > .s-sort`. ARIA chỉ cho `aria-sort` trên `columnheader`; đặt trên `button.s-sort` thì axe báo `aria-allowed-attr` (critical). Markup đúng: `<th aria-sort="ascending"><button class="s-sort">…</button></th>`. Demo đã đổi theo.
+
+### Deprecated
+- `.s-sort[aria-sort]` (đặt `aria-sort` trên nút). Vẫn chạy ở 0.5.x, sẽ bỏ ở 0.6.0.
+
+## [0.5.1] — 2026-11-29
+
+### Fixed
+- Dưới 768px, `.s-page-actions` trong page head kính (`.s-page-head.s-card--glass`) bị neo vào page head thay vì đáy màn hình, nằm dưới topbar và không bấm được. `backdrop-filter` của page head biến nó thành containing block cho con `position: fixed`. Page head có `.s-page-actions` giờ bỏ blur dưới 768px (vẫn giữ màu kính).
+
+## [0.5.0] — 2026-11-28
+
+Topbar desktop có breadcrumb, không còn dải màu workspace.
+
+### Added
+- `.s-topbar .s-breadcrumb`: một dòng, căn giữa theo chiều dọc, không margin. Mục cuối đậm và cắt bằng "…" khi dài. Ẩn dưới 1024px.
+- Từ 1024px, `.s-topbar__title` ẩn khi topbar có `.s-breadcrumb`.
+- Demo: sơ đồ topbar desktop (breadcrumb, chuông, chọn pháp nhân, avatar).
+
+### Changed
+- Bóng của theme sáng (`default`, và `evergreen` kế thừa) chuyển từ nâu ấm `#282014` sang màu trung tính `#0f172a` cho `--shadow-sm`, `--shadow-md` và `--shadow-lg`.
+
+### Removed
+- Dải màu workspace trên topbar (`--product-strip`). `data-product` chỉ còn đặt `--product`.
+
 ## [0.4.1] — 2026-11-27
 
 Thanh tab ở đáy và topbar gọn cho điện thoại, dùng được ở mọi vùng, không chỉ cổng tự phục vụ.
