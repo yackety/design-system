@@ -7,7 +7,7 @@
   box-shadow: inset 0 1px 0 var(--rim), inset 0 0 0 1px var(--rim-2), 0 0 0 1px var(--border), var(--shadow-lg);
 }
 .s-dialog {
-  width: min(540px, calc(100vw - 32px)); max-height: min(85dvh, 760px); padding: 0;
+  width: min(540px, calc(100vw - 32px)); max-height: min(85dvh, 760px); margin: auto; padding: 0;
   border: 0; border-radius: var(--radius-xl);
   overflow: hidden; display: none; flex-direction: column;
 }
@@ -16,7 +16,10 @@
 .s-dialog--wide { width: min(780px, calc(100vw - 32px)); }
 .s-dialog__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); padding: calc(var(--card-pad) + 2px) var(--card-pad) var(--space-1) calc(var(--card-pad) + 4px); }
 .s-dialog__title { font-size: var(--fs-xl); font-weight: var(--fw-bold); letter-spacing: -0.015em; }
-.s-dialog__body { padding: var(--space-3) calc(var(--card-pad) + 4px) calc(var(--card-pad) + 2px); overflow-y: auto; }
+/* A <form> wrapping __body and __foot passes the column on, so __body scrolls and __foot stays in view. */
+.s-dialog > form, .s-drawer > form { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.s-dialog__head, .s-dialog__foot { flex: none; }
+.s-dialog__body { flex: 1 1 auto; min-height: 0; padding: var(--space-3) calc(var(--card-pad) + 4px) calc(var(--card-pad) + 2px); overflow-y: auto; }
 .s-dialog__foot { display: flex; justify-content: flex-end; gap: var(--space-2); padding: var(--space-3) calc(var(--card-pad) + 2px) calc(var(--card-pad)); }
 @keyframes s-dialog-in { from { opacity: 0; transform: translateY(8px) scale(0.96); } }
 

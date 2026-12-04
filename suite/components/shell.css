@@ -46,7 +46,7 @@
          .s-nav-section       "Cài đặt", by permission
        .s-sidebar__foot       user, display options
    Every section is always rendered: opening a page never hides the other sections. */
-.s-nav { position: relative; display: flex; flex-direction: column; gap: 2px; min-height: 0; }
+.s-nav { position: relative; display: flex; flex: none; flex-direction: column; gap: 2px; }
 .s-nav-section { display: flex; flex-direction: column; gap: 2px; }
 .s-nav-section + .s-nav-section { margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--border); }
 .s-nav-section > .s-nav-group:first-child { padding-top: var(--space-1); }
