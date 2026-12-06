@@ -4,6 +4,11 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.12.1] — 2026-12-06
+
+### Fixed
+- Ô đầu của dòng tổng `<tfoot>` mang nền thẻ của cột dính thay vì nền hàng tiêu đề như các ô còn lại.
+
 ## [0.12.0] — 2026-12-06
 
 ### Added
