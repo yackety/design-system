@@ -4,6 +4,12 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.13.0] — 2026-12-06
+
+### Added
+- Bản in (`components/print.css`): khi in chỉ còn nội dung trang, bỏ sidebar, topbar, thanh điều hướng dưới, breadcrumb, nút của trang và toast; chữ đen nền trắng, không bóng, không kính; thẻ có viền mảnh và không bị cắt ngang trang.
+- `.s-print-only` (chỉ hiện khi in), `.s-no-print` (không in), `.s-print-page` (mỗi phần tử bắt đầu một tờ mới, dùng cho in hàng loạt bảng kê).
+
 ## [0.12.1] — 2026-12-06
 
 ### Fixed
