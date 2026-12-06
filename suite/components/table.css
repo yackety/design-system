@@ -20,6 +20,16 @@
 .s-table thead th:first-child { background: linear-gradient(var(--table-head-bg), var(--table-head-bg)), var(--card-bg); z-index: 2; }
 .s-table tbody tr:hover td:first-child { background: linear-gradient(var(--surface-2), var(--surface-2)), var(--card-bg); }
 .s-table tbody tr[aria-selected="true"] td:first-child { background: linear-gradient(var(--primary-soft), var(--primary-soft)), var(--card-bg); }
+/* Column groups (0.12.0): a first header row <tr class="s-table__groups"> with one <th colspan> per group; the cell that
+   opens a group in every row carries .is-group-start for the divider. */
+.s-table thead tr.s-table__groups th { text-align: center; color: var(--fg); }
+.s-table thead tr.s-table__groups + tr th { top: calc(var(--row-h) - 8px); }
+.s-table th.is-group-start, .s-table td.is-group-start { border-left: 1px solid var(--border); }
+/* Totals (0.12.0): <tfoot><tr><td data-label="…">…</td></tr></tfoot>, after the rows, on the head colour. */
+.s-table tfoot td {
+  background: linear-gradient(var(--table-head-bg), var(--table-head-bg)), var(--card-bg);
+  font-weight: var(--fw-bold); border-top: 1px solid var(--border); border-bottom: 0;
+}
 .s-sort { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 /* The sort state lives on the column header (ARIA allows aria-sort only on columnheader/rowheader):
    <th aria-sort="ascending"><button class="s-sort">…</button></th>.
@@ -32,7 +42,7 @@ th[aria-sort="descending"] > .s-sort::after, .s-sort[aria-sort="descending"]::af
 
 @container (max-width: 640px) {
   .s-table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .s-table--stack, .s-table--stack tbody, .s-table--stack tr, .s-table--stack td { display: block; width: 100%; }
+  .s-table--stack, .s-table--stack tbody, .s-table--stack tfoot, .s-table--stack tr, .s-table--stack td { display: block; width: 100%; }
   .s-table--stack tr { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); }
   .s-table--stack tbody tr:hover td { background: none; }
   .s-table--stack td { height: auto; padding: 2px 0; border: 0; position: static; white-space: normal; display: flex; justify-content: space-between; gap: var(--space-3); }
@@ -41,6 +51,9 @@ th[aria-sort="descending"] > .s-sort::after, .s-sort[aria-sort="descending"]::af
   .s-table--stack td:first-child::before, .s-table--stack td[data-label=""]::before { content: none; }
   .s-table--stack .s-num, .s-table--stack .is-num { text-align: right; }
   .s-table--stack td.is-hide-stack, .s-table--stack th.is-hide-stack { display: none; }
+  .s-table--stack td.is-group-start { border-left: 0; }
+  .s-table--stack tfoot tr { background: linear-gradient(var(--table-head-bg), var(--table-head-bg)), var(--card-bg); border-bottom: 0; }
+  .s-table--stack tfoot td { background: none; }
 }
 
 .s-col-select { width: 44px; text-align: center; }

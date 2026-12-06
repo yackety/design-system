@@ -4,6 +4,12 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.12.0] — 2026-12-06
+
+### Added
+- Bảng có nhóm cột: hàng đầu `<tr class="s-table__groups">` với `<th colspan>` cho từng nhóm (giữ dính khi cuộn), ô mở nhóm có `.is-group-start` để có vạch chia. Dùng cho bảng lương (thu nhập, bảo hiểm, thuế, thực nhận).
+- Dòng tổng `<tfoot>` của `.s-table`: nền như hàng tiêu đề, chữ đậm, vạch trên. Ở dạng thẻ (dưới 640px) dòng tổng thành một thẻ cuối có nhãn từng ô.
+
 ## [0.11.0] — 2026-12-04
 
 ### Added
