@@ -4,6 +4,15 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.15.0] — 2026-12-11
+
+### Added
+- Tài liệu giấy (`components/doc.css`): `.s-doc` vẽ một tờ A4 trên màn hình (rộng 210mm, nền trắng, chữ đen ở mọi theme) và in đúng khổ A4 (`@page { size: A4 }`). Gồm đầu trang `.s-doc__head` (bên bán `.s-doc__brand`, tiêu đề và số `.s-doc__meta`), các bên `.s-doc__parties` / `.s-doc__party`, bảng dòng `.s-doc__table` (ô số `.is-num`, đầu bảng lặp lại mỗi trang, dòng không bị cắt), tóm tắt `.s-doc__summary` với bảng thuế `.s-doc__taxes` và tổng `.s-doc__totals` (dòng tổng cuối `.is-grand`), số tiền bằng chữ `.s-doc__words`, điều khoản `.s-doc__terms`, chữ ký `.s-doc__signs` / `.s-doc__sign` và dấu chìm `.s-doc__watermark` (bản nháp; chữ đặt trong `data-mark` và vẽ bằng `::after`, nên trình đọc màn hình và kiểm tra tương phản bỏ qua). Dưới 840px tờ giấy co theo màn hình và lấy màu thẻ của theme (giấy trắng dưới thanh điều hướng kính làm chữ của thanh không đọc được), bảng cuộn ngang trong `.s-doc__scroll`; khi in vẫn là giấy trắng chữ đen. Khi in, đầu trang của app (tiêu đề, breadcrumb, nút) cạnh một `.s-doc` bị ẩn, tờ in chỉ còn tài liệu. Dùng cho bản in báo giá CRM.
+
+### Fixed
+- Chữ của live announcer (`@angular/cdk`, dùng cho toast) hiện ở cuối trang và trên bản in: `.cdk-visually-hidden` nay ẩn như `.s-sr-only`.
+- Bản in có thêm một tờ trắng: `body` và `.s-shell` giữ `min-height: 100dvh` khi in, bằng đúng chiều cao tờ giấy. Khi in, chiều cao tối thiểu bỏ đi.
+
 ## [0.14.0] — 2026-12-11
 
 ### Added
