@@ -4,6 +4,20 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.16.0] — 2026-12-11
+
+### Added
+- `.s-filters`: nhóm ô lọc có nhãn (`.s-field`) trong `.s-filter-bar__filters`. Trên thanh lọc các ô xếp một hàng, mỗi ô 10rem đến 15rem, hết chỗ thì xuống hàng; trong bottom sheet (`.s-dialog`) các ô xếp dọc, rộng hết khung. Ô chứa khoảng ngày (`.s-date-range`) rộng gấp đôi; ô đánh dấu (`.s-check`) đứng thẳng hàng đáy với các ô khác.
+- `.s-popover--fill`: popover rộng bằng overlay pane (pane lấy độ rộng của nút chọn). Dùng cho select.
+- `.s-popover__search`: ô tìm ở đầu một danh sách dài, dính ở trên khi cuộn.
+- Style cho ô ngày giờ native (`.s-input[type="date"|"time"|"datetime-local"]`): giá trị canh trái (iOS canh giữa), số đều nhau, biểu tượng lịch có con trỏ tay.
+
+### Changed
+- `.s-filter-bar`: canh đáy (`align-items: flex-end`) để ô tìm không nhãn thẳng hàng với ô lọc có nhãn; ô tìm rộng tối đa 26rem; nhóm lọc không vừa bên cạnh ô tìm thì xuống hàng riêng cả nhóm (không gãy thành hai hàng bên cạnh ô tìm); khoảng cách `--space-3`.
+
+### Fixed
+- Danh sách của select hẹp hơn nút chọn: `.s-popover` co theo nội dung (220px) dù pane rộng bằng nút. Dùng `.s-popover--fill`.
+
 ## [0.15.0] — 2026-12-11
 
 ### Added

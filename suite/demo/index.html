@@ -332,6 +332,18 @@
             </ul>
           </div>
           <div class="s-popover" style="position:static">
+            <div class="s-popover__search"><input class="s-input" placeholder="Tìm" aria-label="Tìm người phụ trách"></div>
+            <ul class="s-listbox" role="listbox" aria-label="Người phụ trách">
+              <li><button type="button" class="s-option" role="option">Bùi Thị Hạnh</button></li>
+              <li><button type="button" class="s-option" role="option" aria-selected="true">Cao Thị Uyên</button></li>
+              <li><button type="button" class="s-option" role="option">Dương Thị Mai</button></li>
+              <li><button type="button" class="s-option" role="option">Đặng Văn Hải</button></li>
+              <li><button type="button" class="s-option" role="option">Đinh Thị Quỳnh</button></li>
+              <li><button type="button" class="s-option" role="option">Hoàng Minh Tuấn</button></li>
+              <li><button type="button" class="s-option" role="option">Lê Quốc Bảo</button></li>
+            </ul>
+          </div>
+          <div class="s-popover" style="position:static">
             <div class="s-listbox__loading">Đang tìm…</div>
           </div>
           <div class="s-popover" style="position:static">
@@ -474,8 +486,11 @@
             <div class="s-filter-bar">
               <label class="s-filter-bar__search"><span class="s-sr-only">Tìm</span><input class="s-input" placeholder="Tìm nhân viên"></label>
               <div class="s-filter-bar__filters">
-                <select class="s-select"><option>Mọi phòng ban</option></select>
-                <select class="s-select"><option>Mọi trạng thái</option></select>
+                <div class="s-filters">
+                  <label class="s-field"><span class="s-field__label">Phòng ban</span><select class="s-select"><option>Tất cả</option></select></label>
+                  <label class="s-field"><span class="s-field__label">Trạng thái</span><select class="s-select"><option>Tất cả</option></select></label>
+                  <label class="s-field"><span class="s-field__label">Vào làm từ</span><input class="s-input" type="date"></label>
+                </div>
               </div>
               <button type="button" class="s-btn s-filter-bar__sheet">Bộ lọc (2)</button>
             </div>
