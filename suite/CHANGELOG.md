@@ -4,6 +4,11 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.14.0] — 2026-12-11
+
+### Added
+- Bảng cột kéo thả (`components/board.css`): `.s-board` gồm các cột `.s-board__column` cuộn ngang, đầu cột có tên, số thẻ và dòng tổng (`.s-board__totals`), danh sách `.s-board__list` và thẻ `.s-board__card` (tiêu đề, dòng phụ, giá trị). Cột không nhận thẻ `--muted`; cột đích hẹp không có thẻ `--drop` kèm `--success`, `--danger` (thắng, thua). Trạng thái cho bàn phím: thẻ đang nhấc `.is-picked`, cột sẽ thả vào `.is-drop-target`. Có sẵn style cho class của `@angular/cdk/drag-drop` (preview, placeholder, danh sách đang nhận). Tắt chuyển động khi `prefers-reduced-motion`.
+
 ## [0.13.0] — 2026-12-06
 
 ### Added

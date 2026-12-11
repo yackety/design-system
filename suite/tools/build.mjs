@@ -24,7 +24,7 @@ const MODE_NAMES = [...COLOR_NAMES, ...PAINT_NAMES, ...contract.modeTokens.map((
 const THEME_NAMES = contract.themeTokens.map((t) => t.name);
 const COMPONENT_NAMES = contract.componentTokens.map((t) => t.name);
 const STYLES = Object.fromEntries(Object.entries(base.styles).filter(([k]) => !k.startsWith('$')));
-const COMPONENT_FILES = ['base', 'button', 'form', 'card', 'badge', 'alert', 'tabs', 'table', 'dialog', 'toast', 'shell', 'auth', 'misc', 'listbox', 'list', 'calendar', 'upload', 'stepper', 'filter', 'extra', 'motion', 'print'];
+const COMPONENT_FILES = ['base', 'button', 'form', 'card', 'badge', 'alert', 'tabs', 'table', 'dialog', 'toast', 'shell', 'auth', 'misc', 'listbox', 'list', 'calendar', 'upload', 'stepper', 'filter', 'board', 'extra', 'motion', 'print'];
 
 // ---------- colour helpers bound to one mode ----------
 
