@@ -332,6 +332,18 @@
             </ul>
           </div>
           <div class="s-popover" style="position:static">
+            <div class="s-popover__search"><input class="s-input" placeholder="Tìm" aria-label="Tìm người phụ trách"></div>
+            <ul class="s-listbox" role="listbox" aria-label="Người phụ trách">
+              <li><button type="button" class="s-option" role="option">Bùi Thị Hạnh</button></li>
+              <li><button type="button" class="s-option" role="option" aria-selected="true">Cao Thị Uyên</button></li>
+              <li><button type="button" class="s-option" role="option">Dương Thị Mai</button></li>
+              <li><button type="button" class="s-option" role="option">Đặng Văn Hải</button></li>
+              <li><button type="button" class="s-option" role="option">Đinh Thị Quỳnh</button></li>
+              <li><button type="button" class="s-option" role="option">Hoàng Minh Tuấn</button></li>
+              <li><button type="button" class="s-option" role="option">Lê Quốc Bảo</button></li>
+            </ul>
+          </div>
+          <div class="s-popover" style="position:static">
             <div class="s-listbox__loading">Đang tìm…</div>
           </div>
           <div class="s-popover" style="position:static">
@@ -398,6 +410,62 @@
         </div>
       </section>
 
+      <section id="doc" class="s-card">
+        <div class="s-card__head"><div class="s-card__title">Tài liệu A4 (bản in báo giá)</div></div>
+        <div class="s-card__body">
+          <article class="s-doc" style="min-height:0">
+            <header class="s-doc__head">
+              <div class="s-doc__brand"><b>Công ty TNHH Phú Thịnh</b><p>MST 0101234567</p><p>12 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội</p></div>
+              <div class="s-doc__meta"><h1 class="s-doc__title">Báo giá</h1><dl><dt>Số</dt><dd>BG202600001 · bản 2</dd><dt>Ngày</dt><dd>11/12/2026</dd><dt>Hiệu lực đến</dt><dd>10/01/2027</dd></dl></div>
+            </header>
+            <section class="s-doc__parties">
+              <div class="s-doc__party"><h2>Kính gửi</h2><b>Công ty CP An Bình</b><p>MST 0309876543</p></div>
+              <div class="s-doc__party"><h2>Người nhận</h2><b>Nguyễn Văn A</b><p>Giám đốc</p></div>
+            </section>
+            <div class="s-doc__scroll"><table class="s-doc__table">
+              <thead><tr><th>#</th><th>Nội dung</th><th>ĐVT</th><th class="is-num">SL</th><th class="is-num">Đơn giá</th><th class="is-num">CK</th><th class="is-num">Thuế</th><th class="is-num">Thành tiền</th></tr></thead>
+              <tbody><tr><td>1</td><td>Phần mềm kế toán</td><td>bộ</td><td class="is-num">2</td><td class="is-num">10.000.000</td><td class="is-num">10%</td><td class="is-num">10%</td><td class="is-num">18.000.000</td></tr></tbody>
+            </table></div>
+            <div class="s-doc__summary">
+              <table class="s-doc__taxes"><thead><tr><th>Thuế suất</th><th class="is-num">Giá chưa thuế</th><th class="is-num">Tiền thuế</th></tr></thead><tbody><tr><td>10%</td><td class="is-num">18.000.000</td><td class="is-num">1.800.000</td></tr></tbody></table>
+              <dl class="s-doc__totals"><div><dt>Cộng sau chiết khấu</dt><dd>18.000.000 ₫</dd></div><div><dt>Thuế GTGT</dt><dd>1.800.000 ₫</dd></div><div class="is-grand"><dt>Tổng thanh toán</dt><dd>19.800.000 ₫</dd></div></dl>
+            </div>
+            <p class="s-doc__words">Bằng chữ: Mười chín triệu tám trăm nghìn đồng.</p>
+            <footer class="s-doc__signs"><div class="s-doc__sign"><b>Đại diện bên bán</b><small>(Ký, ghi rõ họ tên)</small><span>Trần Thị B</span></div></footer>
+            <div class="s-doc__watermark" data-mark="NHÁP" aria-hidden="true"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="board" class="s-card">
+        <div class="s-card__head"><div class="s-card__title">Pipeline (bảng cột kéo thả)</div></div>
+        <div class="s-card__body">
+          <div class="s-board" role="list">
+            <section class="s-board__column" role="listitem" aria-labelledby="demo-col-1">
+              <header class="s-board__head"><h3 class="s-board__title" id="demo-col-1">Tiếp cận</h3><span class="s-board__count">1</span>
+                <p class="s-board__totals"><span>Tổng <b>80.000.000 ₫</b></span><span>Theo xác suất <b>8.000.000 ₫</b></span></p></header>
+              <ul class="s-board__list">
+                <li class="s-board__card" tabindex="0"><span class="s-board__card-title">Cơ hội D</span><span class="s-board__card-meta"><span>Công ty Phú Thịnh</span><span class="s-board__card-value">80.000.000 ₫</span></span><span class="s-board__card-meta"><span>10%</span><span>28/02/2027</span></span></li>
+              </ul>
+            </section>
+            <section class="s-board__column is-drop-target" role="listitem" aria-labelledby="demo-col-2">
+              <header class="s-board__head"><h3 class="s-board__title" id="demo-col-2">Đề xuất</h3><span class="s-board__count">2</span>
+                <p class="s-board__totals"><span>Tổng <b>620.000.000 ₫</b></span><span>Theo xác suất <b>298.000.000 ₫</b></span></p></header>
+              <ul class="s-board__list">
+                <li class="s-board__card is-picked" tabindex="0"><span class="s-board__card-title">Cơ hội A</span><span class="s-board__card-meta"><span>Công ty Bình Minh</span><span class="s-board__card-value">500.000.000 ₫</span></span><span class="s-board__card-meta"><span>50%</span><span class="is-late">01/12/2026</span></span></li>
+                <li class="s-board__card" tabindex="0"><span class="s-board__card-title">Cơ hội C</span><span class="s-board__card-meta"><span>Công ty Hoàng Long</span><span class="s-board__card-value">120.000.000 ₫</span></span><span class="s-board__card-meta"><span>40%</span><span>15/01/2027</span></span></li>
+              </ul>
+            </section>
+            <section class="s-board__column s-board__column--muted" role="listitem" aria-labelledby="demo-col-3">
+              <header class="s-board__head"><h3 class="s-board__title" id="demo-col-3">Khảo sát (ẩn)</h3><span class="s-board__count">0</span></header>
+              <ul class="s-board__list"><li class="s-board__empty">Chưa có cơ hội</li></ul>
+            </section>
+            <section class="s-board__column s-board__column--drop s-board__column--success" role="listitem">Thắng</section>
+            <section class="s-board__column s-board__column--drop s-board__column--danger" role="listitem">Thua</section>
+          </div>
+        </div>
+      </section>
+
       <section id="stepper" class="s-grid">
         <div class="s-card">
           <div class="s-card__head"><div class="s-card__title">Bước</div></div>
@@ -418,8 +486,11 @@
             <div class="s-filter-bar">
               <label class="s-filter-bar__search"><span class="s-sr-only">Tìm</span><input class="s-input" placeholder="Tìm nhân viên"></label>
               <div class="s-filter-bar__filters">
-                <select class="s-select"><option>Mọi phòng ban</option></select>
-                <select class="s-select"><option>Mọi trạng thái</option></select>
+                <div class="s-filters">
+                  <label class="s-field"><span class="s-field__label">Phòng ban</span><select class="s-select"><option>Tất cả</option></select></label>
+                  <label class="s-field"><span class="s-field__label">Trạng thái</span><select class="s-select"><option>Tất cả</option></select></label>
+                  <label class="s-field"><span class="s-field__label">Vào làm từ</span><input class="s-input" type="date"></label>
+                </div>
               </div>
               <button type="button" class="s-btn s-filter-bar__sheet">Bộ lọc (2)</button>
             </div>

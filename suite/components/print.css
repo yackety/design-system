@@ -1,0 +1,27 @@
+/* ---------- Print (0.13.0) ----------
+   On paper a page keeps only its content: no sidebar, topbar, bottom navigation, breadcrumb, page actions or toasts;
+   black text on white, no shadows or glass. .s-print-only shows only on paper, .s-no-print never prints, and each
+   .s-print-page starts on a new sheet (bulk statements, one per person). */
+.s-print-only { display: none; }
+
+@media print {
+  @page { margin: 12mm; }
+  :root { color-scheme: light; }
+  *, *::before, *::after {
+    color: #000 !important; background: transparent !important; box-shadow: none !important; text-shadow: none !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+  html, body { background: #fff !important; }
+  /* 0.15.0: the screen's full-height body and shell would equal the sheet and push a blank second page. */
+  body, .s-shell, .s-main { min-height: 0 !important; }
+  .s-sidebar, .s-topbar, .s-bottom-nav, .s-scrim, .s-breadcrumb, .s-page-actions, .s-toasts, .s-no-print { display: none !important; }
+  .s-shell, .s-main { display: block; padding: 0; margin: 0; }
+  .s-content { max-width: none; padding: 0; gap: 8pt; }
+  .s-page-head h1 { font-size: 16pt; }
+  .s-card { border: 1px solid #999; border-radius: 0; break-inside: avoid; }
+  .s-table-wrap { overflow: visible; }
+  .s-table th, .s-table td { border-color: #bbb; height: auto; padding-block: 3pt; }
+  .s-print-only { display: block; }
+  .s-print-page { break-after: page; }
+  .s-print-page:last-child { break-after: auto; }
+}

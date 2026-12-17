@@ -12,6 +12,17 @@
   border-radius: calc(var(--radius-md) + 5px);
   /* background, blur, rim and shadow come from the raised-surface rule in dialog.css */
 }
+/* A popover as wide as its trigger (select): the overlay pane gets the trigger's width, the popover fills it. */
+.s-popover--fill { width: 100%; max-width: calc(100vw - 24px); }
+/* Search box at the top of a long list; it stays put while the options scroll under it. */
+.s-popover__search {
+  position: sticky; top: -6px; z-index: 1;
+  margin: -6px -6px 6px; padding: 6px;
+  background: var(--surface-raised);
+  -webkit-backdrop-filter: var(--blur-overlay); backdrop-filter: var(--blur-overlay);
+  border-bottom: 1px solid var(--border);
+}
+.s-popover__search .s-input { min-height: var(--control-h); }
 .s-listbox { list-style: none; margin: 0; padding: 0; }
 .s-listbox__group { padding: var(--space-1) 0; }
 .s-listbox__group + .s-listbox__group { border-top: 1px solid var(--border); }

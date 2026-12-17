@@ -4,6 +4,51 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.16.0] — 2026-12-11
+
+### Added
+- `.s-filters`: nhóm ô lọc có nhãn (`.s-field`) trong `.s-filter-bar__filters`. Trên thanh lọc các ô xếp một hàng, mỗi ô 10rem đến 15rem, hết chỗ thì xuống hàng; trong bottom sheet (`.s-dialog`) các ô xếp dọc, rộng hết khung. Ô chứa khoảng ngày (`.s-date-range`) rộng gấp đôi; ô đánh dấu (`.s-check`) đứng thẳng hàng đáy với các ô khác.
+- `.s-popover--fill`: popover rộng bằng overlay pane (pane lấy độ rộng của nút chọn). Dùng cho select.
+- `.s-popover__search`: ô tìm ở đầu một danh sách dài, dính ở trên khi cuộn.
+- Style cho ô ngày giờ native (`.s-input[type="date"|"time"|"datetime-local"]`): giá trị canh trái (iOS canh giữa), số đều nhau, biểu tượng lịch có con trỏ tay.
+
+### Changed
+- `.s-filter-bar`: canh đáy (`align-items: flex-end`) để ô tìm không nhãn thẳng hàng với ô lọc có nhãn; ô tìm rộng tối đa 26rem; nhóm lọc không vừa bên cạnh ô tìm thì xuống hàng riêng cả nhóm (không gãy thành hai hàng bên cạnh ô tìm); khoảng cách `--space-3`.
+
+### Fixed
+- Danh sách của select hẹp hơn nút chọn: `.s-popover` co theo nội dung (220px) dù pane rộng bằng nút. Dùng `.s-popover--fill`.
+
+## [0.15.0] — 2026-12-11
+
+### Added
+- Tài liệu giấy (`components/doc.css`): `.s-doc` vẽ một tờ A4 trên màn hình (rộng 210mm, nền trắng, chữ đen ở mọi theme) và in đúng khổ A4 (`@page { size: A4 }`). Gồm đầu trang `.s-doc__head` (bên bán `.s-doc__brand`, tiêu đề và số `.s-doc__meta`), các bên `.s-doc__parties` / `.s-doc__party`, bảng dòng `.s-doc__table` (ô số `.is-num`, đầu bảng lặp lại mỗi trang, dòng không bị cắt), tóm tắt `.s-doc__summary` với bảng thuế `.s-doc__taxes` và tổng `.s-doc__totals` (dòng tổng cuối `.is-grand`), số tiền bằng chữ `.s-doc__words`, điều khoản `.s-doc__terms`, chữ ký `.s-doc__signs` / `.s-doc__sign` và dấu chìm `.s-doc__watermark` (bản nháp; chữ đặt trong `data-mark` và vẽ bằng `::after`, nên trình đọc màn hình và kiểm tra tương phản bỏ qua). Dưới 840px tờ giấy co theo màn hình và lấy màu thẻ của theme (giấy trắng dưới thanh điều hướng kính làm chữ của thanh không đọc được), bảng cuộn ngang trong `.s-doc__scroll`; khi in vẫn là giấy trắng chữ đen. Khi in, đầu trang của app (tiêu đề, breadcrumb, nút) cạnh một `.s-doc` bị ẩn, tờ in chỉ còn tài liệu. Dùng cho bản in báo giá CRM.
+
+### Fixed
+- Chữ của live announcer (`@angular/cdk`, dùng cho toast) hiện ở cuối trang và trên bản in: `.cdk-visually-hidden` nay ẩn như `.s-sr-only`.
+- Bản in có thêm một tờ trắng: `body` và `.s-shell` giữ `min-height: 100dvh` khi in, bằng đúng chiều cao tờ giấy. Khi in, chiều cao tối thiểu bỏ đi.
+
+## [0.14.0] — 2026-12-11
+
+### Added
+- Bảng cột kéo thả (`components/board.css`): `.s-board` gồm các cột `.s-board__column` cuộn ngang, đầu cột có tên, số thẻ và dòng tổng (`.s-board__totals`), danh sách `.s-board__list` và thẻ `.s-board__card` (tiêu đề, dòng phụ, giá trị). Cột không nhận thẻ `--muted`; cột đích hẹp không có thẻ `--drop` kèm `--success`, `--danger` (thắng, thua). Trạng thái cho bàn phím: thẻ đang nhấc `.is-picked`, cột sẽ thả vào `.is-drop-target`. Có sẵn style cho class của `@angular/cdk/drag-drop` (preview, placeholder, danh sách đang nhận). Tắt chuyển động khi `prefers-reduced-motion`.
+
+## [0.13.0] — 2026-12-06
+
+### Added
+- Bản in (`components/print.css`): khi in chỉ còn nội dung trang, bỏ sidebar, topbar, thanh điều hướng dưới, breadcrumb, nút của trang và toast; chữ đen nền trắng, không bóng, không kính; thẻ có viền mảnh và không bị cắt ngang trang.
+- `.s-print-only` (chỉ hiện khi in), `.s-no-print` (không in), `.s-print-page` (mỗi phần tử bắt đầu một tờ mới, dùng cho in hàng loạt bảng kê).
+
+## [0.12.1] — 2026-12-06
+
+### Fixed
+- Ô đầu của dòng tổng `<tfoot>` mang nền thẻ của cột dính thay vì nền hàng tiêu đề như các ô còn lại.
+
+## [0.12.0] — 2026-12-06
+
+### Added
+- Bảng có nhóm cột: hàng đầu `<tr class="s-table__groups">` với `<th colspan>` cho từng nhóm (giữ dính khi cuộn), ô mở nhóm có `.is-group-start` để có vạch chia. Dùng cho bảng lương (thu nhập, bảo hiểm, thuế, thực nhận).
+- Dòng tổng `<tfoot>` của `.s-table`: nền như hàng tiêu đề, chữ đậm, vạch trên. Ở dạng thẻ (dưới 640px) dòng tổng thành một thẻ cuối có nhãn từng ô.
+
 ## [0.11.0] — 2026-12-04
 
 ### Added
