@@ -15,6 +15,9 @@
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap;
   padding: calc(var(--card-pad) - 2px) var(--card-pad) 0;
 }
+.s-card__head > * { min-width: 0; }
+/* A long id or address without spaces breaks inside the card. */
+.s-card__title, .s-card__sub { overflow-wrap: anywhere; }
 .s-card__title { font-size: var(--fs-md); font-weight: var(--fw-semibold); letter-spacing: -0.005em; }
 .s-card__sub { font-size: var(--fs-sm); color: var(--muted); margin-top: 2px; }
 .s-card__body { padding: var(--card-pad); }
@@ -41,5 +44,6 @@
 .s-dl { display: grid; grid-template-columns: 1fr; gap: var(--space-3) var(--space-6); margin: 0; }
 @media (min-width: 640px) { .s-dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .s-dl > div { min-width: 0; }
+.s-dl > .s-span-all { grid-column: 1 / -1; }
 .s-dl dt { font-size: var(--fs-xs); color: var(--muted); font-weight: var(--fw-semibold); margin-bottom: 2px; }
 .s-dl dd { margin: 0; font-weight: var(--fw-semibold); overflow-wrap: anywhere; }

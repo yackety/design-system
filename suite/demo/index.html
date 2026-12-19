@@ -237,9 +237,17 @@
             <label class="s-field s-span-all"><span class="s-field__label">Ghi chú</span><textarea class="s-textarea" placeholder="Lý do điều chỉnh lương"></textarea></label>
             <fieldset class="s-fieldset">
               <legend>Loại hợp đồng</legend>
-              <div class="s-stack" style="gap:8px">
+              <div class="s-check-group">
                 <label class="s-check"><input type="radio" name="ct" checked><span>Xác định thời hạn<small>Tối đa 36 tháng</small></span></label>
                 <label class="s-check"><input type="radio" name="ct"><span>Không xác định thời hạn</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="s-fieldset">
+              <legend>Ca làm</legend>
+              <div class="s-check-group s-check-group--inline">
+                <label class="s-check"><input type="radio" name="shift" checked><span>Sáng</span></label>
+                <label class="s-check"><input type="radio" name="shift"><span>Chiều</span></label>
+                <label class="s-check"><input type="radio" name="shift"><span>Cả ngày</span></label>
               </div>
             </fieldset>
             <div class="s-stack" style="gap:10px">
@@ -285,6 +293,13 @@
           </div>
         </div>
         <div class="s-card__body" style="margin-top:12px">
+          <div class="s-bulk-bar" style="padding:0 var(--card-pad) 12px">
+            <div class="s-bulk-bar__actions">
+              <span class="s-bulk-bar__count">Đã chọn 1 nhân viên</span>
+              <button class="s-btn s-btn--soft">Gửi lời mời</button><button class="s-btn">Chuyển phòng ban</button><button class="s-btn s-btn--danger-soft">Xóa</button>
+            </div>
+            <div class="s-pager s-pager--compact"><span>Hiển thị: 1–5 / 248</span><div class="s-pager__pages"><button class="s-btn s-btn--ghost s-btn--icon s-btn--sm" aria-label="Trang trước" disabled>‹</button><span class="s-pager__current" aria-current="page">1</span><button class="s-btn s-btn--ghost s-btn--icon s-btn--sm" aria-label="Trang sau">›</button></div></div>
+          </div>
           <div class="s-table-wrap">
             <table class="s-table s-table--stack">
               <thead><tr>

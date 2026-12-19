@@ -18,6 +18,11 @@
 .s-btn--primary:hover, .s-btn--primary:active { background: var(--primary-hover); }
 .s-btn--danger { background: var(--danger); color: var(--danger-fg); box-shadow: none; }
 .s-btn--danger:hover, .s-btn--danger:active { background: var(--danger-hover); }
+/* Soft: the tint of the colour, for actions that repeat or sit next to the primary one (bulk actions). */
+.s-btn--soft { background: var(--primary-soft); color: var(--primary-text); box-shadow: none; }
+.s-btn--danger-soft { background: var(--danger-soft); color: var(--danger); box-shadow: none; }
+.s-btn--soft:hover, .s-btn--soft:active { background: var(--primary-soft); box-shadow: inset 0 0 0 1px currentColor; }
+.s-btn--danger-soft:hover, .s-btn--danger-soft:active { background: var(--danger-soft); box-shadow: inset 0 0 0 1px currentColor; }
 .s-btn--ghost { background: transparent; box-shadow: none; color: var(--fg-2); }
 .s-btn--ghost:hover { background: var(--surface-2); color: var(--fg); }
 .s-btn--link { background: none; box-shadow: none; color: var(--primary-text); padding: 0 var(--space-1); min-height: 0; }

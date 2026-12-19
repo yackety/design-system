@@ -14,6 +14,8 @@
   transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 .s-textarea { padding: var(--space-3) calc(var(--control-px) + 2px); min-height: calc(var(--control-h) * 2.6); resize: vertical; line-height: var(--lh-base); }
+/* The main text of a page (a post, an article). A height, not a minimum: it can still be dragged smaller. */
+.s-textarea--tall { height: min(400px, 60dvh); }
 .s-input::placeholder, .s-textarea::placeholder { color: var(--muted); opacity: 0.9; }
 .s-input:hover, .s-select:hover, .s-textarea:hover { border-color: var(--fg-2); }
 .s-input:focus-visible, .s-select:focus-visible, .s-textarea:focus-visible {
@@ -34,6 +36,13 @@
 button.s-select { display: flex; align-items: center; gap: var(--space-2); }
 .s-select__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .s-select__placeholder { flex: 1; color: var(--muted); }
+/* A filter that names itself: an icon, a small label and the value under it, inside one control.
+   <button class="s-select s-select--labelled"><svg class="s-ico"/><span class="s-select__text"><small>Label</small><span class="s-select__value">Value</span></span></button> */
+.s-select--labelled { min-height: calc(var(--control-h) + 12px); gap: var(--space-3); line-height: 1.3; }
+.s-select--labelled > .s-ico, .s-select--labelled > suite-icon { flex: none; display: inline-flex; color: var(--fg-2); }
+.s-select__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.s-select__text > small { color: var(--muted); font-size: var(--fs-xs); }
+.s-select__text > .s-select__value { flex: none; font-weight: var(--fw-semibold); }
 .s-select[aria-expanded="true"] { border-color: var(--focus); box-shadow: inset 0 0 0 0.5px var(--focus), 0 0 0 4px var(--primary-soft); }
 /* Native date and time inputs: the browser's own picker and keyboard entry, in the user's locale.
    color-scheme from the theme colours the picker; the value stays left-aligned (iOS centres it). */
@@ -45,14 +54,21 @@ button.s-select { display: flex; align-items: center; gap: var(--space-2); }
 /* Two date inputs of one range side by side (from, to), each half of the width, never wrapping. */
 .s-date-range { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2); }
 .s-input-group { position: relative; display: flex; align-items: center; }
-.s-input-group > .s-ico { position: absolute; left: var(--control-px); color: var(--muted); pointer-events: none; }
+.s-input-group > :is(.s-ico, suite-icon) { display: inline-flex; position: absolute; left: var(--control-px); color: var(--muted); pointer-events: none; }
 .s-input-group > .s-input { padding-left: calc(var(--control-px) + 26px); }
+/* A button inside the field, at its end (clear the search). */
+.s-input-group__action { position: absolute; right: 4px; }
+.s-input-group:has(.s-input-group__action) > .s-input { padding-right: calc(var(--control-h) + 8px); }
 .s-input-group__suffix { position: absolute; right: var(--control-px); color: var(--muted); font-size: var(--fs-sm); pointer-events: none; }
 .s-input-group:has(.s-input-group__suffix) > .s-input { padding-right: calc(var(--control-px) + 28px); }
 
 .s-check { display: inline-flex; align-items: flex-start; gap: var(--space-2); cursor: pointer; color: var(--fg); }
 .s-check input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--primary); flex: none; cursor: pointer; }
 .s-check small { display: block; color: var(--muted); font-size: var(--fs-xs); }
+/* A group of radios or checkboxes (one .s-check per option): stacked by default,
+   --inline puts them in a row that wraps when there is no room. */
+.s-check-group { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); min-width: 0; }
+.s-check-group--inline { flex-direction: row; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
 
 .s-switch { display: inline-flex; align-items: center; gap: var(--space-3); cursor: pointer; }
 .s-switch input {

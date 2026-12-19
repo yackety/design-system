@@ -4,6 +4,41 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.18.2] — 2026-12-19
+
+### Added
+- `.s-textarea--tall`: ô soạn nội dung chính của trang, cao 400px (màn hình thấp: 60% chiều cao), vẫn kéo to nhỏ được.
+
+## [0.18.1] — 2026-12-19
+
+### Fixed
+- Khi cuộn trang, `.s-topbar` và `.s-sidebar` dính sát mép trên màn hình, góc trên vuông lại. Trước đây chúng dính cách mép `--shell-inset`, nội dung trang lộ ra ở khe phía trên topbar. Khi chưa cuộn vẫn nổi như cũ.
+
+## [0.18.0] — 2026-12-18
+
+### Added
+- `.s-select--labelled` (`.s-select__text`): ô lọc có icon, nhãn nhỏ và giá trị nằm trong cùng một ô. `.s-filter-bar--labelled` đưa ô tìm và nút về cùng chiều cao.
+- `.s-input-group__action`: nút nằm trong ô nhập, ở cuối (xóa ô tìm).
+- `.s-btn--soft`, `.s-btn--danger-soft`: nút nền nhạt cho thao tác hàng loạt.
+- `.s-bulk-bar`: thanh giữa bộ lọc và bảng, gồm số dòng đang chọn, thao tác và `.s-pager--compact` (khoảng đang hiện, ‹ trang ›).
+- `.s-cell--media`, `.s-thumb`: ô bảng có ảnh thu nhỏ, tiêu đề tối đa hai dòng. `tr.is-active`: dòng đang mở cạnh bảng.
+- `.s-service`, `.s-service-group`: dấu hiệu của dịch vụ ngoài (Facebook, YouTube) theo màu của họ, không theo theme.
+- `.s-popover--info` (`.s-popover__title`, `.s-popover__row`): popover chỉ để đọc.
+- `.s-page-head__lead`, `.s-page-head__icon`: ô icon trước tên trang.
+- `.s-beside` (`.s-beside__main`, `.s-beside__aside`): danh sách và bản ghi đang mở nằm cạnh nhau từ 1440px; hẹp hơn thì mở bằng `.s-drawer`.
+
+- `.s-badge` chứa `.s-service`: nhãn tên dịch vụ có dấu hiệu đứng trước, chữ rõ hơn nhãn thường.
+- `.s-dl > .s-span-all`: mục dài (địa chỉ, ghi chú) chiếm cả hàng.
+
+### Fixed
+- `.s-card__title`, `.s-card__sub`: chuỗi dài không có dấu cách (Client ID, địa chỉ) xuống dòng trong thẻ, không tràn ra ngoài.
+- Bảng dạng thẻ (`.s-table--stack`): dòng đang chọn tô màu cả thẻ, không còn tô từng ô.
+
+## [0.17.0] — 2026-12-17
+
+### Added
+- `.s-check-group`: nhóm lựa chọn (radio, checkbox), mỗi lựa chọn một `.s-check`, xếp dọc cách nhau `--space-2`. `.s-check-group--inline` xếp thành hàng, cách nhau `--space-5`, hết chỗ thì xuống hàng. Trước đây các `.s-check` (inline-flex) đặt cạnh nhau bị dính chữ.
+
 ## [0.16.0] — 2026-12-11
 
 ### Added

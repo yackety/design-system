@@ -23,6 +23,12 @@
   border-bottom: 1px solid var(--border);
 }
 .s-popover__search .s-input { min-height: var(--control-h); }
+/* Facts in a popover (no options to choose): a title, then rows. */
+.s-popover--info { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); }
+.s-popover__title { font-weight: var(--fw-semibold); }
+.s-popover__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.s-popover__row > :first-child { display: flex; align-items: center; gap: var(--space-2); min-width: 0; overflow-wrap: anywhere; }
+.s-popover__row > :last-child { flex: none; }
 .s-listbox { list-style: none; margin: 0; padding: 0; }
 .s-listbox__group { padding: var(--space-1) 0; }
 .s-listbox__group + .s-listbox__group { border-top: 1px solid var(--border); }

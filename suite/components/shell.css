@@ -1,13 +1,14 @@
 /* ---------- app shell ----------
    .s-shell > .s-sidebar + .s-main (.s-topbar + .s-content). With --shell-inset > 0 (glass) the sidebar
-   and topbar float inside the viewport; with 0 (flat) they sit against the edges. Below 1024px the
+   and topbar float inside the viewport until the page scrolls, then stick to its top edge (see "Docked" below);
+   with 0 (flat) they always sit against the edges. Below 1024px the
    sidebar becomes a drawer (toggle .is-open on .s-shell); below 768px an .s-bottom-nav (any shell) is the tab bar. */
 .s-shell {
   display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); gap: var(--shell-inset);
   min-height: 100dvh; padding: var(--shell-inset);
 }
 .s-sidebar {
-  position: sticky; top: var(--shell-inset); align-self: start; z-index: var(--z-sidebar);
+  position: sticky; top: 0; align-self: start; z-index: var(--z-sidebar);
   height: calc(100dvh - var(--shell-inset) * 2); overflow-y: auto; scrollbar-width: none;
   display: flex; flex-direction: column; gap: 2px; padding: var(--space-4) var(--space-3) var(--space-3);
   background: var(--sidebar-bg); border-right: var(--sidebar-border); border-radius: var(--sidebar-radius);
@@ -93,12 +94,23 @@
 
 .s-main { min-width: 0; display: flex; flex-direction: column; gap: var(--shell-inset); }
 .s-topbar {
-  position: sticky; top: var(--shell-inset); z-index: var(--z-sticky); min-height: var(--topbar-h);
+  position: sticky; top: 0; z-index: var(--z-sticky); min-height: var(--topbar-h);
   display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-4) 0 var(--space-5);
   background: var(--topbar-bg); border-bottom: var(--topbar-border); border-radius: var(--topbar-radius);
   box-shadow: var(--topbar-shadow);
   -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
 }
+/* Docked: the first --shell-inset of scrolling moves the floating topbar and sidebar to the top edge, so no strip of
+   content shows above them. Their top corners square off over the same distance, and the sidebar grows to keep its
+   bottom gap. Browsers without scroll-driven animations keep the round corners. */
+@supports (animation-timeline: scroll()) {
+  .s-topbar { animation: s-dock linear both; animation-timeline: scroll(root block); animation-range: 0px var(--shell-inset); }
+  @media (min-width: 1024px) {
+    .s-sidebar { animation: s-dock-sidebar linear both; animation-timeline: scroll(root block); animation-range: 0px var(--shell-inset); }
+  }
+}
+@keyframes s-dock { to { border-top-left-radius: 0; border-top-right-radius: 0; } }
+@keyframes s-dock-sidebar { to { border-top-left-radius: 0; border-top-right-radius: 0; height: calc(100dvh - var(--shell-inset)); } }
 .s-topbar__title { font-weight: var(--fw-semibold); font-size: var(--fs-lg); letter-spacing: -0.01em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .s-topbar__spacer { flex: 1; }
 .s-menu-toggle { display: none; }
@@ -137,6 +149,12 @@
 .s-page-head.s-card { padding: var(--space-4) calc(var(--space-4) + 2px); }
 .s-page-head h1 { font-size: clamp(24px, 2.4vw, 34px); font-weight: var(--fw-semibold); letter-spacing: -0.025em; line-height: 1.05; }
 .s-page-head p { color: var(--fg-2); margin-top: var(--space-2); max-width: 70ch; }
+/* An icon tile before the title. */
+.s-page-head__lead { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
+.s-page-head__icon {
+  display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: var(--radius-lg);
+  background: var(--primary-fill); color: var(--primary-fg);
+}
 .s-page-head__eyebrow { font-size: var(--fs-xs); color: var(--muted); font-weight: var(--fw-semibold); margin-bottom: 6px; }
 .s-page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 /* A page without actions shows no empty floating bar. */
@@ -166,6 +184,18 @@
   .s-content:has(.s-page-actions) { padding-bottom: calc(148px + env(safe-area-inset-bottom)); }
   .s-shell--self-service .s-page-actions { bottom: calc(max(var(--shell-inset), 8px) + 72px + env(safe-area-inset-bottom)); }
   .s-shell--self-service .s-content:has(.s-page-actions) { padding-bottom: calc(220px + env(safe-area-inset-bottom)); }
+}
+/* A list with the open record beside it. From 1440px (a table keeps room for its columns); narrower screens open the
+   record in a .s-drawer instead. */
+.s-beside { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-items: start; }
+.s-beside__main { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+.s-beside__aside { display: none; min-width: 0; }
+@media (min-width: 1440px) {
+  .s-beside:has(> .s-beside__aside) { grid-template-columns: minmax(0, 1fr) 360px; }
+  .s-beside__aside {
+    display: block; position: sticky; top: calc(var(--shell-inset) + var(--topbar-h) + var(--gap));
+    max-height: calc(100dvh - var(--shell-inset) * 2 - var(--topbar-h) - var(--gap)); overflow-y: auto;
+  }
 }
 .s-breadcrumb { display: flex; gap: var(--space-2); font-size: var(--fs-sm); color: var(--muted); margin-bottom: var(--space-1); flex-wrap: wrap; }
 .s-breadcrumb a { color: inherit; text-decoration: none; }
