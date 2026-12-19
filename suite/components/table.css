@@ -13,6 +13,9 @@
 .s-table tbody tr:last-child td { border-bottom: 0; }
 .s-table tbody tr:hover td { background: var(--surface-2); }
 .s-table tbody tr[aria-selected="true"] td { background: var(--primary-soft); }
+/* The row whose record is open next to the table (preview, detail). */
+.s-table tbody tr.is-active td { background: var(--primary-soft); }
+.s-table tbody tr.is-active td:first-child { background: linear-gradient(var(--primary-soft), var(--primary-soft)), var(--card-bg); }
 .s-table .s-num, .s-table .is-num { text-align: right; font-variant-numeric: tabular-nums; }
 .s-table td.is-wrap { white-space: normal; }
 /* The sticky first column paints the card colour under its state colour, so scrolled cells never show through. */
@@ -39,12 +42,31 @@ th[aria-sort="descending"] > .s-sort::after, .s-sort[aria-sort="descending"]::af
 .s-cell { display: flex; align-items: center; gap: var(--space-3); }
 .s-cell b { display: block; font-weight: var(--fw-semibold); color: var(--fg); }
 .s-cell small { display: block; color: var(--muted); font-size: var(--fs-xs); }
+/* A record with a picture: a thumbnail, a title of at most two lines, a line of facts. */
+.s-cell--media { min-width: 220px; max-width: 420px; padding-block: var(--space-2); white-space: normal; }
+.s-cell--media b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.s-cell--media small { margin-top: 3px; }
+.s-thumb {
+  display: grid; place-items: center; flex: none; width: 56px; height: 56px; overflow: hidden;
+  border-radius: var(--radius-md); background: var(--surface-2); color: var(--muted);
+}
+.s-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Between the filters and a table: what is selected with its actions on the left, the range and the pages on the right. */
+.s-bulk-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); min-height: calc(var(--control-h) + 2px); }
+.s-bulk-bar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; }
+/* The pager stays at the right edge, also alone or on its own row. */
+.s-bulk-bar > :not(.s-bulk-bar__actions) { margin-left: auto; }
+.s-bulk-bar__count { display: inline-flex; align-items: center; gap: var(--space-2); padding-right: var(--space-2); font-weight: var(--fw-semibold); }
+.s-bulk-bar__count > .s-ico { color: var(--primary-text); }
 
 @container (max-width: 640px) {
   .s-table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .s-table--stack, .s-table--stack tbody, .s-table--stack tfoot, .s-table--stack tr, .s-table--stack td { display: block; width: 100%; }
   .s-table--stack tr { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); }
   .s-table--stack tbody tr:hover td { background: none; }
+  .s-table--stack tbody tr:is([aria-selected="true"], .is-active) { background: var(--primary-soft); }
+  .s-table--stack tbody tr:is([aria-selected="true"], .is-active) td, .s-table--stack tbody tr:is([aria-selected="true"], .is-active) td:first-child { background: none; }
   .s-table--stack td { height: auto; padding: 2px 0; border: 0; position: static; white-space: normal; display: flex; justify-content: space-between; gap: var(--space-3); }
   .s-table--stack td::before { content: attr(data-label); color: var(--muted); font-size: var(--fs-xs); font-weight: var(--fw-medium); }
   .s-table--stack td:first-child { background: none; margin-bottom: var(--space-1); }
@@ -73,6 +95,13 @@ th[aria-sort="descending"] > .s-sort::after, .s-sort[aria-sort="descending"]::af
 .s-pager { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-3) var(--card-pad); border-top: 1px solid var(--border); font-size: var(--fs-sm); color: var(--muted); }
 .s-pager__pages { display: none; align-items: center; gap: var(--space-2); }
 .s-pager__more { display: inline-flex; }
+/* In a toolbar: the range, then ‹ page › at every width. */
+.s-pager--compact { padding: 0; border-top: 0; margin-left: auto; }
+.s-pager--compact .s-pager__pages { display: flex; }
+.s-pager__current {
+  display: inline-grid; place-items: center; min-width: var(--control-h-sm); height: var(--control-h-sm); padding: 0 var(--space-2);
+  border-radius: calc(var(--radius-md) - 2px); background: var(--primary-fill); color: var(--primary-fg); font-weight: var(--fw-semibold);
+}
 @media (min-width: 768px) {
   .s-pager__pages { display: flex; }
   .s-pager__more { display: none; }

@@ -6,6 +6,10 @@
 .s-filter-bar__search { flex: 1 1 240px; max-width: 26rem; min-width: 0; }
 .s-filter-bar__filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); flex: 1 1 auto; min-width: 0; max-width: 100%; }
 .s-filter-bar__sheet { display: none; }
+/* Filters that carry their label inside (.s-select--labelled): the search box and the buttons take the same height. */
+.s-filter-bar--labelled .s-input, .s-filter-bar--labelled .s-btn:not(.s-input-group__action) { min-height: calc(var(--control-h) + 12px); }
+.s-filter-bar--labelled .s-filter-bar__search { flex-basis: 180px; }
+.s-filter-bar--labelled .s-filters > * { flex-basis: 8.5rem; min-width: 8.5rem; }
 /* The filter controls of one list (a label above each). In the bar they flow in a row and wrap;
    in the narrow-screen sheet (.s-dialog) they stack at full width. */
 .s-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); flex: 1 1 auto; min-width: 0; }

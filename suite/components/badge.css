@@ -19,6 +19,27 @@
   font-size: 11px; font-weight: var(--fw-bold); font-variant-numeric: tabular-nums;
 }
 
+/* The mark of an outside service, in its own colour (not a theme colour): <span class="s-service" data-service="facebook"><svg class="s-ico"/></span>. */
+.s-service {
+  display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--surface-3); color: var(--fg);
+}
+.s-service .s-ico { width: 14px; height: 14px; }
+.s-service[data-service="facebook"] { background: #0866ff; color: #ffffff; }
+.s-service[data-service="youtube"] { background: #ff0033; color: #ffffff; border-radius: 7px; }
+/* A badge that names the service: the mark in front, the name in full contrast. */
+.s-badge:has(> .s-service) { padding-left: 4px; color: var(--fg); }
+.s-badge > .s-service { width: 18px; height: 18px; }
+.s-badge > .s-service .s-ico { width: 11px; height: 11px; }
+.s-badge > .s-service[data-service="youtube"] { border-radius: 5px; }
+/* A few marks in one button that opens the details. */
+.s-service-group {
+  display: inline-flex; align-items: center; gap: 4px; min-height: var(--control-h-sm); padding: 0 var(--space-1); margin-left: calc(var(--space-1) * -1);
+  border: 0; border-radius: var(--radius-full); background: none; color: var(--fg-2); font: inherit; font-size: var(--fs-xs); font-weight: var(--fw-semibold); cursor: pointer;
+}
+.s-service-group:hover, .s-service-group[aria-expanded="true"] { background: var(--surface-3); }
+@media (pointer: coarse) { .s-service-group { min-height: var(--touch-min); } }
+
 .s-avatar {
   display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%;
   background: var(--primary-soft); color: var(--primary-text);
