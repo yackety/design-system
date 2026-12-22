@@ -126,17 +126,23 @@ Sidebar luôn có **đủ các vùng**. Mở một trang không bao giờ làm m
 
 ```
 .s-sidebar
-  button.s-switcher        sản phẩm đang mở + popover chọn sản phẩm khác (chỉ có 1 sản phẩm thì dùng .s-brand)
+  .s-brand                 logo (hoặc button.s-switcher: sản phẩm đang mở + popover chọn sản phẩm khác)
   nav.s-nav                (motion.mjs → pill() vẽ highlight trượt)
     .s-nav-section         Chung: Trang chủ, Chờ duyệt (n), Thông báo
-    .s-nav-section         Workspace đang mở: một .s-nav-group cho mỗi module, mục có icon
+    .s-nav-section.s-nav-product   mỗi sản phẩm một section (0.19.0); chỉ có 1 sản phẩm thì một .s-nav-section thường
+      .s-nav-product__head         ô sản phẩm + tên (+ mũi tên khi là button đóng mở được)
+      .s-nav-product__body > .s-nav-product__items   một .s-nav-group cho mỗi module, mục có icon
     .s-nav-section         Cài đặt (theo quyền): Người dùng, Vai trò, Tổ chức, …
   .s-sidebar__foot         tài khoản, hiển thị
 ```
 
 - Mục menu: `a.s-nav-item` > `svg.s-ico` + `span.s-nav-item__label` + (tùy chọn) `.s-count`. Mục đang mở có `aria-current="page"`.
 - Mỗi route khai báo nó thuộc vùng nào. **Không đoán vùng từ đoạn đầu URL.** Tiêu đề topbar lấy từ tên trang, không lấy từ URL.
-- Desktop thu gọn thành rail (chỉ icon) bằng `.s-shell--rail`.
+- Section sản phẩm: section của sản phẩm đang mở có `.is-open` và đầu section là `div` (không đóng được). Sản phẩm khác: đầu section
+  là `button` có `aria-expanded` và `aria-controls` trỏ tới `.s-nav-product__body`; app bật `.is-open` khi mở. Đóng thì các mục ẩn cả
+  với bàn phím và trình đọc màn hình. Ô sản phẩm dùng `.s-product-tile--xs`.
+- Desktop thu gọn thành rail (chỉ icon) bằng `.s-shell--rail`. Trong rail, đầu section chỉ còn ô sản phẩm làm vạch phân cách; app mở
+  trang đầu của sản phẩm thay vì mở section tại chỗ.
 - Trang dạng cây (tổ chức, danh mục) dùng `.s-split`:
   - Bên trái: `.s-tree` (`role="tree"`, `aria-level`, `aria-expanded`, `aria-selected`).
   - Bên phải: card chi tiết.
