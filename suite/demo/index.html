@@ -72,7 +72,10 @@
         <a class="s-nav-item" href="#tokens" aria-current="page"><svg class="s-ico"><use href="#i-house"/></svg><span class="s-nav-item__label">Tổng quan</span></a>
         <a class="s-nav-item" href="#overlays"><svg class="s-ico"><use href="#i-check-circle"/></svg><span class="s-nav-item__label">Chờ duyệt</span><span class="s-count">3</span></a>
       </div>
-      <div class="s-nav-section">
+      <!-- Product sections (0.19.0): the current product is open and cannot close, the others open in place. -->
+      <div class="s-nav-section s-nav-product is-open">
+        <div class="s-nav-product__head"><span class="s-product-tile s-product-tile--xs">DS</span><span class="s-nav-product__name">Design system</span></div>
+        <div class="s-nav-product__body"><div class="s-nav-product__items">
         <div class="s-nav-group">Nền tảng</div>
         <a class="s-nav-item" href="#type"><svg class="s-ico"><use href="#i-file"/></svg><span class="s-nav-item__label">Chữ và bo góc</span></a>
         <a class="s-nav-item" href="#navigation"><svg class="s-ico"><use href="#i-menu"/></svg><span class="s-nav-item__label">Điều hướng và cây</span></a>
@@ -88,6 +91,27 @@
         <a class="s-nav-item" href="#upload"><svg class="s-ico"><use href="#i-file"/></svg><span class="s-nav-item__label">Tải file</span></a>
         <a class="s-nav-item" href="#stepper"><svg class="s-ico"><use href="#i-check-circle"/></svg><span class="s-nav-item__label">Bước và lọc</span></a>
         <a class="s-nav-item" href="#extras"><svg class="s-ico"><use href="#i-house"/></svg><span class="s-nav-item__label">Launcher</span></a>
+        </div></div>
+      </div>
+      <div class="s-nav-section s-nav-product" data-nav-product>
+        <button type="button" class="s-nav-product__head" aria-expanded="false" aria-controls="navHrm">
+          <span class="s-product-tile s-product-tile--xs" data-product="hrm">HR</span><span class="s-nav-product__name">Nhân sự</span>
+          <svg class="s-ico s-ico--sm"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="s-nav-product__body" id="navHrm"><div class="s-nav-product__items">
+          <a class="s-nav-item" href="#table"><svg class="s-ico"><use href="#i-users"/></svg><span class="s-nav-item__label">Nhân viên</span></a>
+          <a class="s-nav-item" href="#calendar"><svg class="s-ico"><use href="#i-calendar"/></svg><span class="s-nav-item__label">Bảng công</span></a>
+        </div></div>
+      </div>
+      <div class="s-nav-section s-nav-product" data-nav-product>
+        <button type="button" class="s-nav-product__head" aria-expanded="false" aria-controls="navCrm">
+          <span class="s-product-tile s-product-tile--xs" data-product="crm">CR</span><span class="s-nav-product__name">CRM</span>
+          <svg class="s-ico s-ico--sm"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="s-nav-product__body" id="navCrm"><div class="s-nav-product__items">
+          <a class="s-nav-item" href="#listbox"><svg class="s-ico"><use href="#i-users"/></svg><span class="s-nav-item__label">Khách hàng</span></a>
+          <a class="s-nav-item" href="#board"><svg class="s-ico"><use href="#i-file"/></svg><span class="s-nav-item__label">Cơ hội</span></a>
+        </div></div>
       </div>
       <div class="s-nav-section">
         <div class="s-nav-group">Cài đặt</div>
@@ -690,6 +714,14 @@ provideRouter(routes, withViewTransitions({ skipInitialTransition: true }))
   };
   if (!data) { document.body.insertAdjacentHTML('afterbegin', '<div class="s-banner">Chưa có dist/. Chạy "node tools/build.mjs" trước.</div>'); return; }
   $('version').textContent = 'v' + data.version;
+
+  // Product sections: a closed head opens its section in place.
+  document.querySelectorAll('[data-nav-product] > .s-nav-product__head').forEach(function (head) {
+    head.addEventListener('click', function () {
+      var open = head.parentElement.classList.toggle('is-open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
 
   var themeSel = $('themeSel');
   data.themes.forEach(function (t) { var o = document.createElement('option'); o.value = t.id; o.textContent = t.name; themeSel.appendChild(o); });

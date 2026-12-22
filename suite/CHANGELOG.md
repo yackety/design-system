@@ -4,6 +4,12 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.19.0] — 2026-12-22
+
+### Added
+- `.s-nav-product` (`.s-nav-product__head`, `__name`, `__body`, `__items`): mỗi sản phẩm là một section của sidebar. Section đang mở có `.is-open`; đóng thì danh sách mục co lại có chuyển động (tắt khi `prefers-reduced-motion`) và ẩn với bàn phím. Trong rail, đầu section chỉ còn ô sản phẩm.
+- `.s-product-tile--xs`: ô sản phẩm 24px cho đầu section.
+
 ## [0.18.2] — 2026-12-19
 
 ### Added
