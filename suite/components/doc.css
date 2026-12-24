@@ -77,6 +77,8 @@
   /* The sheet is the whole printout: the app's page head (title, crumbs, actions) stays on screen. */
   :has(> .s-page-head):has(.s-doc) > .s-page-head { display: none !important; }
   .s-doc { max-width: none; min-height: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; font-size: 10pt; overflow: visible; }
+  /* 0.20.1: several documents in one printout. The accents of the title reach above its line; without room they print on the sheet before. */
+  .s-doc.s-print-page { padding-top: 2mm; }
   .s-doc__scroll { overflow: visible; }
   /* 0.20.0: a row is never cut, and the totals, the amount in words and the signatures never start a sheet alone. */
   .s-doc__taxes tr { break-inside: avoid; }

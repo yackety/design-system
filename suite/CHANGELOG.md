@@ -4,6 +4,11 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.20.1] — 2026-12-24
+
+### Fixed
+- `.s-doc.s-print-page` (nhiều giấy tờ trong một bản in) chừa 2 mm phía trên khi in: dấu của tiêu đề chữ hoa tiếng Việt không còn lem xuống đáy trang trước.
+
 ## [0.20.0] — 2026-12-23
 
 ### Added
