@@ -4,6 +4,11 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.20.2] — 2026-12-24
+
+### Fixed
+- `.s-btn--link` xuống dòng được: tên dài trong link không còn làm trang trên điện thoại rộng hơn màn hình.
+
 ## [0.20.1] — 2026-12-24
 
 ### Fixed
