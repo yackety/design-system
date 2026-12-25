@@ -48,9 +48,11 @@ suite/
 │  ├─ build.mjs            build + kiểm tra + lệnh new-theme (Node, không cần cài package)
 │  └─ color.mjs            OKLCH, tương phản WCAG, suy ra màu từ màu thương hiệu
 ├─ demo/index.html         trang xem trước: đổi theme, sáng/tối, mật độ, workspace
+├─ demo/document.html      giấy tờ A4 dài 3 trang, chỉ dùng dist/document.css
 └─ dist/                   file sinh ra (không sửa tay)
    ├─ suite.css            base + theme default + component (dùng nhanh)
    ├─ base.css, components.css
+   ├─ document.css         giấy tờ dựng ngoài ứng dụng (server tạo PDF): token sáng, .s-doc, quy tắc in
    ├─ themes/<id>.css      một file cho mỗi theme (production)
    ├─ themes.all.css       mọi theme, gắn theo [data-brand] (preview, console)
    ├─ tailwind.css         ánh xạ token sang Tailwind v4

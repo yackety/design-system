@@ -1,6 +1,6 @@
 {
   "name": "@suite/design-system",
-  "version": "0.19.0",
+  "version": "0.20.2",
   "description": "Suite: design system cho Business Suite — hợp đồng token, theme theo khách hàng, CSS component, Tailwind v4 theme.",
   "private": true,
   "license": "UNLICENSED",
@@ -10,6 +10,7 @@
     "./suite.css": "./dist/suite.css",
     "./base.css": "./dist/base.css",
     "./components.css": "./dist/components.css",
+    "./document.css": "./dist/document.css",
     "./tailwind.css": "./dist/tailwind.css",
     "./themes/*": "./dist/themes/*",
     "./themes.all.css": "./dist/themes.all.css",

@@ -25,6 +25,8 @@ const THEME_NAMES = contract.themeTokens.map((t) => t.name);
 const COMPONENT_NAMES = contract.componentTokens.map((t) => t.name);
 const STYLES = Object.fromEntries(Object.entries(base.styles).filter(([k]) => !k.startsWith('$')));
 const COMPONENT_FILES = ['base', 'button', 'form', 'card', 'badge', 'alert', 'tabs', 'table', 'dialog', 'toast', 'shell', 'auth', 'misc', 'listbox', 'list', 'calendar', 'upload', 'stepper', 'filter', 'board', 'doc', 'extra', 'motion', 'print'];
+// dist/document.css: documents rendered outside the app. document.css is not part of components.css.
+const DOCUMENT_FILES = ['document', 'doc', 'print'];
 
 // ---------- colour helpers bound to one mode ----------
 
@@ -188,6 +190,30 @@ function themeCss(t, scope) {
   ].join('\n\n') + '\n';
 }
 
+/** Sheet, margins and "page/pages" of a document file. After print.css, whose @page sets the same margins as the app's printout. */
+const documentPage = (font) => `@page {
+  size: A4; margin: 12mm 12mm 16mm;
+  @bottom-right { content: counter(page) "/" counter(pages); font-family: ${font}; font-size: 8pt; color: #555; }
+}
+`;
+
+/** Standalone CSS for paper documents: the light tokens the rules below use (default theme), .s-doc and the print rules. */
+function documentCss(t) {
+  const css = DOCUMENT_FILES.map((f) => readFileSync(join(root, 'components', `${f}.css`), 'utf8')).join('\n');
+  const all = { ...base.tokens, ...base.density[t.density], ...t.theme, ...t.components, ...t.modes.light };
+  const used = {};
+  const collect = (text) => {
+    for (const [, name] of text.matchAll(/var\(--([\w-]+)/g)) {
+      if (name.startsWith('doc-') || name in used) continue;
+      if (all[name] == null) throw new Error(`document.css uses unknown token "--${name}"`);
+      used[name] = all[name];
+      collect(String(all[name]));
+    }
+  };
+  collect(css);
+  return banner('documents outside the app (server PDF), light only') + `:root {\n${decls(used)}\n}\n\n` + css + '\n' + documentPage(t.theme['font-sans']);
+}
+
 function tailwindCss() {
   const colors = [...COLOR_NAMES, 'product'];
   return banner('Tailwind v4 theme') +
@@ -232,6 +258,8 @@ function build() {
   writeFileSync(join(dist, 'themes.all.css'), banner('all themes, scoped by data-brand (previews, console)') + themes.map(({ t }) => themeCss(t, true)).join('\n'));
   const defaultTheme = themes.find(({ t }) => t.id === 'default').t;
   writeFileSync(join(dist, 'suite.css'), banner('base + default theme + components') + baseOut + '\n' + themeCss(defaultTheme, false) + '\n' + components);
+
+  writeFileSync(join(dist, 'document.css'), documentCss(defaultTheme));
 
   const index = themes.map(({ t, v }) => ({
     id: t.id, name: t.name, description: t.description, extends: t.extends, style: t.style, defaultMode: t.defaultMode,

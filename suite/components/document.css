@@ -1,0 +1,13 @@
+/* ---------- Document file (0.20.0) ----------
+   Only in dist/document.css: a paper document rendered outside the app (HTML → PDF on a server). One light look, no
+   theme, no shell, no script. The page loads the fonts itself (@font-face); this file only names them. */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: #fff; color-scheme: light; }
+body {
+  margin: 0; background: #fff; color: var(--fg);
+  font-family: var(--font-sans); font-size: 10pt; line-height: var(--lh-base); font-weight: var(--fw-regular);
+  font-variant-numeric: tabular-nums;
+}
+:where(h1, h2, h3, h4) { margin: 0; line-height: var(--lh-tight); font-weight: var(--fw-semibold); letter-spacing: -0.01em; }
+:where(p) { margin: 0; }
+:where(table) { border-collapse: collapse; }

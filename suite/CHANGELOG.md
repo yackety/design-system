@@ -4,6 +4,25 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.20.2] — 2026-12-24
+
+### Fixed
+- `.s-btn--link` xuống dòng được: tên dài trong link không còn làm trang trên điện thoại rộng hơn màn hình.
+
+## [0.20.1] — 2026-12-24
+
+### Fixed
+- `.s-doc.s-print-page` (nhiều giấy tờ trong một bản in) chừa 2 mm phía trên khi in: dấu của tiêu đề chữ hoa tiếng Việt không còn lem xuống đáy trang trước.
+
+## [0.20.0] — 2026-12-23
+
+### Added
+- `dist/document.css` (export `@suite/design-system/document.css`): CSS độc lập cho giấy tờ dựng ngoài ứng dụng (server tạo PDF). Gồm các token sáng cần dùng của theme `default`, `.s-doc` và quy tắc in; không có theme khách hàng, shell hay script. Khổ A4, số trang dạng `1/3` ở góc dưới bên phải. Trang dùng file này tự khai `@font-face`.
+- `demo/document.html`: báo giá 48 dòng, in ra 3 trang A4.
+
+### Changed
+- `.s-doc` khi in: dòng bảng thuế không bị cắt đôi; phần tổng tiền, số tiền bằng chữ và chữ ký không đứng một mình ở đầu trang mới.
+
 ## [0.19.0] — 2026-12-22
 
 ### Added
