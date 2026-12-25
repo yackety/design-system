@@ -4,6 +4,11 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.21.0] — 2026-12-25
+
+### Added
+- `.s-doc__sign-box`: ô trống 70 × 30 mm trong `.s-doc__sign`, dành cho chữ ký số. Họ tên (`span`) và chức vụ (`p`) của người ký nằm ngay dưới ô. Tiêu đề, ô và người ký luôn nằm trên cùng một trang. Giấy tờ không có ô này: không đổi.
+
 ## [0.20.2] — 2026-12-24
 
 ### Fixed

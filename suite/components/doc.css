@@ -9,6 +9,7 @@
        <p class="s-doc__words">…</p>
        <section class="s-doc__terms">…</section>
        <footer class="s-doc__signs"><div class="s-doc__sign">…</div></footer>
+         signed digitally (0.21.0): <div class="s-doc__sign"><b>…</b><small>…</small><div class="s-doc__sign-box"></div><span>signer</span><p>position</p></div>
        <div class="s-doc__watermark" data-mark="NHÁP" aria-hidden="true"></div>   (the mark is drawn from data-mark, not text, so it is not read or contrast-checked)
      </article>
    The sheet keeps light colours in every theme, like paper. Under 840px it fills the width in the theme's card colours; the table
@@ -56,6 +57,12 @@
 .s-doc__sign b { display: block; text-transform: uppercase; font-size: 9.5pt; }
 .s-doc__sign small { display: block; color: var(--doc-muted); font-style: italic; }
 .s-doc__sign span { display: block; margin-top: 22mm; font-weight: 600; }
+/* 0.21.0: room for a digital signature, kept empty. As an inline block the whole signature (title, box, signer) is one piece: with
+   terms longer than a sheet, break-inside alone leaves the title or the position on another sheet. */
+.s-doc__signs:has(.s-doc__sign-box) { display: block; }
+.s-doc__signs > .s-doc__sign:has(.s-doc__sign-box) { display: inline-block; width: 100%; vertical-align: top; }
+.s-doc__sign-box { width: 70mm; max-width: 100%; height: 30mm; margin: 2mm auto; }
+.s-doc__sign-box + span { margin-top: 0; }
 .s-doc__watermark {
   position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
   font-size: 72pt; font-weight: 800; letter-spacing: .1em; color: rgba(0, 0, 0, .07); transform: rotate(-30deg);
