@@ -77,6 +77,8 @@
     min-height: 0; padding: var(--space-4); font-size: 10pt; background: var(--card-bg); color: var(--fg); color-scheme: inherit; box-shadow: none;
   }
   .s-doc__watermark { color: color-mix(in srgb, var(--fg) 8%, transparent); }
+  /* 0.25.1: a logo is made for white paper, and here the sheet may be dark (as .s-brand__logo--plate). */
+  .s-doc__logo { padding: 6px 10px; background: #fff; border-radius: var(--radius-sm); }
   .s-doc__meta { text-align: left; }
   .s-doc__meta dl { justify-content: start; }
   .s-doc__summary { grid-template-columns: 1fr; }

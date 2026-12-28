@@ -4,6 +4,11 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.25.1] — 2026-12-28
+
+### Fixed
+- `.s-doc__logo` có nền trắng khi tờ `.s-doc` lấy màu của theme (màn hình hẹp dưới 840px). Trước đây logo chữ tối, nền trong suốt không đọc được ở theme tối. Bản in và PDF không đổi.
+
 ## [0.25.0] — 2026-12-28
 
 ### Added
