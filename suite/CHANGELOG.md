@@ -4,6 +4,16 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.24.0] — 2026-12-28
+
+### Added
+- `dist/branding-cases.json` (export `@suite/design-system/branding-cases.json`): ca mẫu cho giao diện khách hàng tự chọn (màu chính, màu nhấn, bo góc, font) trên mọi theme, hai chế độ. Mỗi ca ghi các token suy ra và tỉ lệ tương phản theo thứ tự `contract.contrast`. Máy chủ của app viết lại thuật toán bằng C# và so với file này.
+- `tokens/base.json` → `branding`: ba mức bo góc (`small`, `medium`, `large`) và ba font khách hàng được chọn.
+- `dist/tokens.json` có thêm `contract`.
+
+### Fixed
+- Màu chính suy ra cho kiểu glass: chữ thương hiệu (`primary-text`, `focus`) được kiểm trên nền nhạt trong suốt thật, không phải nền đặc. Trước đây khoảng 13% màu, gồm đỏ và cam, không qua được kiểm tra tương phản ở chế độ sáng. Các theme đang có không đổi giá trị nào.
+
 ## [0.23.0] — 2026-12-28
 
 ### Added
