@@ -4,6 +4,38 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.25.1] — 2026-12-28
+
+### Fixed
+- `.s-doc__logo` có nền trắng khi tờ `.s-doc` lấy màu của theme (màn hình hẹp dưới 840px). Trước đây logo chữ tối, nền trong suốt không đọc được ở theme tối. Bản in và PDF không đổi.
+
+## [0.25.0] — 2026-12-28
+
+### Added
+- `.s-color`: ô chọn màu, gồm ô màu của trình duyệt (`.s-color__well`) và ô gõ mã bên cạnh. `.is-empty` khi chưa chọn màu. `.s-swatch`: chấm màu nhỏ trong dòng chữ. Dùng ở trang cài đặt "Logo và giao diện".
+
+## [0.24.0] — 2026-12-28
+
+### Added
+- `dist/branding-cases.json` (export `@suite/design-system/branding-cases.json`): ca mẫu cho giao diện khách hàng tự chọn (màu chính, màu nhấn, bo góc, font) trên mọi theme, hai chế độ. Mỗi ca ghi các token suy ra và tỉ lệ tương phản theo thứ tự `contract.contrast`. Máy chủ của app viết lại thuật toán bằng C# và so với file này.
+- `tokens/base.json` → `branding`: ba mức bo góc (`small`, `medium`, `large`) và ba font khách hàng được chọn.
+- `dist/tokens.json` có thêm `contract`.
+
+### Fixed
+- Màu chính suy ra cho kiểu glass: chữ thương hiệu (`primary-text`, `focus`) được kiểm trên nền nhạt trong suốt thật, không phải nền đặc. Trước đây khoảng 13% màu, gồm đỏ và cam, không qua được kiểm tra tương phản ở chế độ sáng. Các theme đang có không đổi giá trị nào.
+
+## [0.23.0] — 2026-12-28
+
+### Added
+- `.s-logo-well`: ô xem logo đã tải lên, luôn trên nền trắng, hoặc nền tối với `--dark`, không đổi theo chế độ sáng tối của trang. `--sm` cho ô trong bảng. Dùng ở trang cài đặt "Logo và giao diện".
+
+## [0.22.0] — 2026-12-28
+
+### Added
+- Logo của khách hàng: `.s-brand__logo` thay chữ cái và tên trong `.s-brand` (kèm `.s-brand--logo`) và `.s-auth__brand`; `.s-brand__mark--image` cho biểu tượng vuông, hiện khi sidebar thu gọn; `.s-brand__logo--plate` đặt nền trắng dưới logo không có bản cho nền tối. Ảnh ngang, vuông hay dọc đều giữ tỉ lệ.
+- `.s-doc__logo`: logo ở đầu phần bên bán của giấy tờ, tối đa 60 × 18 mm. Giấy tờ không có logo: không đổi.
+- Theme có trường `selectable`: `true` thì khách hàng được tự chọn (`default`, `classic`, `civic`). Không kế thừa theo `extends`, mặc định `false`, nên theme làm riêng cho một khách không lộ ra cho khách khác. Có trong `dist/tokens.json`.
+
 ## [0.21.0] — 2026-12-25
 
 ### Added

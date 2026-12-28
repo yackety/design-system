@@ -25,6 +25,21 @@
 .s-brand__text { min-width: 0; }
 .s-brand__text b { display: block; font-size: 19px; font-weight: var(--fw-bold); letter-spacing: -0.02em; line-height: 1.1; }
 .s-brand__text small { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); font-weight: var(--fw-semibold); }
+/* Customer logo (0.22.0). Every image keeps its proportions, whatever its shape.
+     a.s-brand.s-brand--logo[aria-label="app name"]
+       span.s-brand__mark.s-brand__mark--image > img[alt=""]   square mark: shown in the rail only
+       img.s-brand__logo[alt=""]                               replaces the letter and the name
+   Without a square mark, the letter in .s-brand__mark is what the rail shows.
+   .s-brand__mark--image also works without a logo: mark + .s-brand__text.
+   .s-brand__logo--plate: white behind a logo that has no version for dark mode. */
+.s-brand--logo .s-brand__mark { display: none; }
+.s-brand__mark--image { background: #fff; box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
+.s-brand__mark--image img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
+.s-brand__logo {
+  display: block; box-sizing: border-box; flex: 0 1 auto; min-width: 0; width: auto; height: auto;
+  max-width: 100%; max-height: 44px; object-fit: contain; object-position: left center;
+}
+.s-brand__logo--plate { padding: 6px 10px; background: #fff; border-radius: var(--radius-sm); }
 .s-nav-group { padding: var(--space-3) var(--space-3) var(--space-1); font-size: 11px; font-weight: var(--fw-bold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .s-nav-item {
   display: flex; align-items: center; gap: var(--space-3); min-height: calc(var(--control-h) + 2px); padding: 0 var(--space-3) 0 14px;
@@ -119,6 +134,8 @@ button.s-nav-product__head:hover { background: var(--surface-2); }
   .s-shell--rail .s-nav-item .s-count { position: absolute; top: 4px; right: 4px; min-width: 8px; width: 8px; height: 8px; padding: 0; font-size: 0; }
   .s-shell--rail .s-nav-item { position: relative; }
   .s-shell--rail .s-switcher, .s-shell--rail .s-brand { justify-content: center; padding-inline: 0; }
+  .s-shell--rail .s-brand--logo .s-brand__mark { display: grid; }
+  .s-shell--rail .s-brand__logo { display: none; }
   /* In the rail a product head is only its tile, a divider between products: the app opens the product's first page
      instead of the section, and only the current product's section shows its icons. */
   .s-shell--rail .s-nav-product__head { justify-content: center; padding: 0; }

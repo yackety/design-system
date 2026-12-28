@@ -1,7 +1,7 @@
 /* ---------- auth ----------
    Sign-in, MFA, forgot / reset password, accept invite. One centred column:
      <main class="s-auth">
-       <div class="s-auth__brand"> .s-brand__mark + app name </div>
+       <div class="s-auth__brand"> .s-brand__mark + app name, or img.s-brand__logo[alt="app name"] (0.22.0) </div>
        <section class="s-auth__card"> h1.s-auth__title, p.s-auth__lead, form.s-auth__form ... </section>
        <p class="s-auth__foot"> secondary links </p>
      </main>
@@ -12,6 +12,7 @@
   padding: max(var(--space-6), env(safe-area-inset-top)) var(--space-4) max(var(--space-6), env(safe-area-inset-bottom));
 }
 .s-auth__brand { display: flex; align-items: center; gap: var(--space-3); font-size: var(--fs-lg); font-weight: var(--fw-bold); letter-spacing: -0.02em; }
+.s-auth__brand .s-brand__logo { max-width: min(280px, 100%); max-height: 64px; object-position: center; }
 .s-auth__card {
   width: min(420px, 100%); padding: calc(var(--card-pad) + 8px);
   background: var(--card-glass-bg); border: var(--card-border); border-radius: var(--radius-xl);

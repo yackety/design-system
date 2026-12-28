@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseHex, over, contrast, deriveBrand, deriveAccent, shiftLightness, withAlpha } from './color.mjs';
+import { parseHex, over, contrast, deriveBrand, deriveAccent, readableOn, shiftLightness, withAlpha } from './color.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
@@ -61,12 +61,17 @@ function loadRaw(id) {
 function resolve(id, seen = []) {
   if (seen.includes(id)) throw new Error(`Theme inheritance cycle: ${[...seen, id].join(' → ')}`);
   const raw = loadRaw(id);
-  const parent = raw.extends ? resolve(raw.extends, [...seen, id]) : null;
+  return extend(raw, raw.extends ? resolve(raw.extends, [...seen, id]) : null, id);
+}
+
+/** Resolves a theme file over its resolved parent. */
+function extend(raw, parent, id) {
   const style = raw.style ?? parent?.style ?? 'flat';
   const t = {
     id: raw.id ?? id,
     name: raw.name ?? id,
     description: raw.description ?? '',
+    selectable: raw.selectable === true, // never inherited: a customer's theme stays out of other customers' lists
     extends: raw.extends ?? null,
     style,
     defaultMode: raw.defaultMode ?? parent?.defaultMode ?? 'light',
@@ -96,7 +101,11 @@ function resolve(id, seen = []) {
       }
       derived['primary-hi'] = hi;
       derived.glow = style === 'glass' ? withAlpha(derived.primary, mode === 'dark' ? 0.45 : 0.5) : '#00000000';
-      if (style === 'glass') derived['primary-soft'] = withAlpha(derived.primary, mode === 'dark' ? 0.16 : 0.18);
+      if (style === 'glass') {
+        derived['primary-soft'] = withAlpha(derived.primary, mode === 'dark' ? 0.16 : 0.18);
+        // deriveBrand checked the text on an opaque soft; on the translucent one some colours (red, orange) need a little more.
+        derived['primary-text'] = derived.focus = readableOn(derived['primary-text'], over(derived['primary-soft'], ground.surface), mode);
+      }
     }
     if (raw.brand?.accent) Object.assign(derived, deriveAccent(raw.brand.accent, mode));
     const m = { ...merged, ...derived, ...explicit }; // explicit values always win
@@ -156,6 +165,48 @@ function validate(t) {
     }
   }
   return { errors, warnings, results };
+}
+
+// ---------- the look a customer chooses ----------
+
+const { radius: BRAND_RADIUS, font: BRAND_FONT } = base.branding;
+
+/**
+ * What a customer sets in the app's settings, as a child theme of `parent`: brand colours, a radius and a font from base.branding.
+ * The app's server repeats extend(), validate() and color.mjs in C#; dist/branding-cases.json holds both to the same result.
+ */
+function customerTheme(parent, { primary, accent, radius, font }) {
+  const raw = {
+    extends: parent.id,
+    brand: { ...(primary ? { primary } : {}), ...(accent ? { accent } : {}) },
+    theme: { ...(radius ? BRAND_RADIUS[radius] : {}), ...(font ? { 'font-sans': BRAND_FONT[font] } : {}) },
+  };
+  return { raw, t: extend(raw, parent, 'customer') };
+}
+
+// Chosen for the branches of deriveBrand: too light, too dark, no chroma, already fine; plus common company colours.
+const CASE_COLOURS = [
+  '#ffff00', '#ffd400', '#c6ff00', '#84cc16', '#808080', '#f5f5f5', '#000000', '#ffffff', '#ff0000', '#00ff00', '#0000ff',
+  '#00ffff', '#ff7a00', '#e11d48', '#0b6e4f', '#1e3a8a', '#7c3aed', '#5b3a1e',
+];
+const CASE_ACCENTS = ['#ffe600', '#b45309', '#000000', '#ffffff', '#9f1239', '#0ea5e9', '#888888'];
+
+/** Every theme, not only the selectable ones: a deployment may start from any of them. `contrast` follows contract.contrast. */
+function brandingCases(themes) {
+  const looks = CASE_COLOURS.flatMap((primary, i) => [{ primary }, { primary, accent: CASE_ACCENTS[i % CASE_ACCENTS.length] }]);
+  looks.push(...CASE_ACCENTS.map((accent) => ({ accent })));
+  looks.push(...Object.keys(BRAND_RADIUS).map((radius) => ({ radius })), ...Object.keys(BRAND_FONT).map((font) => ({ font })));
+  looks.push({ primary: '#0b6e4f', accent: '#b45309', radius: Object.keys(BRAND_RADIUS)[0], font: Object.keys(BRAND_FONT)[0] });
+  return themes.flatMap((parent) => looks.map((look) => {
+    const { raw, t } = customerTheme(parent, look);
+    const { results } = validate(t);
+    const modes = Object.fromEntries(contract.modes.map((mode) => [mode, {
+      tokens: Object.fromEntries(t.derived[mode].map((name) => [name, t.modes[mode][name]])),
+      contrast: results.filter((r) => r.mode === mode).map((r) => r.ratio),
+      failed: results.filter((r) => r.mode === mode && !r.ok).map((r) => `${r.fg} on ${r.bg}`),
+    }]));
+    return { theme: parent.id, ...look, themeTokens: raw.theme, modes };
+  }));
 }
 
 // ---------- CSS output ----------
@@ -262,10 +313,12 @@ function build() {
   writeFileSync(join(dist, 'document.css'), documentCss(defaultTheme));
 
   const index = themes.map(({ t, v }) => ({
-    id: t.id, name: t.name, description: t.description, extends: t.extends, style: t.style, defaultMode: t.defaultMode,
+    id: t.id, name: t.name, description: t.description, selectable: t.selectable, extends: t.extends, style: t.style, defaultMode: t.defaultMode,
     density: t.density, brand: t.brand, theme: t.theme, components: t.components, modes: t.modes, derived: t.derived, contrast: v.results,
   }));
-  writeFileSync(join(dist, 'tokens.json'), JSON.stringify({ version: pkg.version, base, themes: index }, null, 2));
+  writeFileSync(join(dist, 'tokens.json'), JSON.stringify({ version: pkg.version, contract, base, themes: index }, null, 2));
+  const cases = brandingCases(themes.map(({ t }) => t)).map((c) => JSON.stringify(c)).join(',\n');
+  writeFileSync(join(dist, 'branding-cases.json'), `{"version":"${pkg.version}","cases":[\n${cases}\n]}\n`);
   writeFileSync(join(dist, 'themes.index.js'), `/* generated */\nwindow.SuiteThemes = ${JSON.stringify({ version: pkg.version, contract, themes: index })};\n`);
   console.log(`\nBuilt dist/ for ${themes.length} themes (v${pkg.version}).`);
 }

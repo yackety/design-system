@@ -20,7 +20,7 @@ Suite là **nền để dựng các design system khác** cho từng khách hàn
 | **Core** | Team design system | Hợp đồng token, thang chữ, khoảng cách, mật độ, chuyển động, CSS component | `tokens/contract.json`, `tokens/base.json` (`tokens`, `density`), `components/` |
 | **Style preset** | Team design system | Cách các component trông ra sao: kính hay phẳng, sidebar nổi hay dính mép, tab dạng pill hay gạch chân… Mỗi preset là một bộ giá trị **component token** | `tokens/base.json → styles` (`flat`, `glass`, `soft`) |
 | **Theme** | Vendor, cho từng khách hàng | Chọn preset (`style`), chế độ mặc định (`defaultMode`), màu cho cả 2 chế độ, nền trang (`backdrop`), font, bo góc, blur, mật độ. Có thể ghi đè từng component token | `themes/<id>.json` → `dist/themes/<id>.css` |
-| **Brand** | Admin của khách hàng, trên màn hình branding (làm sau) | `brand.primary`, `brand.accent`, bo góc, font | Dữ liệu tenant |
+| **Brand** | Admin của khách hàng, ở trang cài đặt của app | `brand.primary`, `brand.accent`, bo góc và font trong `tokens/base.json` (`branding`) | Database của bản cài. Máy chủ suy màu bằng bản C# của `color.mjs`, `extend` và `validate` |
 
 Muốn có một "design system khác", **thường chỉ cần tạo theme mới**. Cần một kiểu giao diện hoàn toàn mới (ví dụ viền đậm kiểu "brutal", hay bo tròn kiểu "soft") thì **thêm một style preset**. Cả hai cách đều **không** sửa CSS component, nên app không phải đổi gì.
 
@@ -56,7 +56,8 @@ suite/
    ├─ themes/<id>.css      một file cho mỗi theme (production)
    ├─ themes.all.css       mọi theme, gắn theo [data-brand] (preview, console)
    ├─ tailwind.css         ánh xạ token sang Tailwind v4
-   ├─ tokens.json          giá trị đã giải của mọi theme + kết quả kiểm tra tương phản
+   ├─ tokens.json          hợp đồng token, giá trị đã giải của mọi theme + kết quả kiểm tra tương phản
+   ├─ branding-cases.json  ca mẫu cho giao diện khách tự chọn; đổi thuật toán màu thì sửa cả bản C# của app cho khớp
    └─ themes.index.js      dữ liệu cho trang demo
 ```
 
@@ -81,7 +82,7 @@ Token có alpha được chồng lên "ground" của nó trước khi đo tươn
 
 ## 4. Tạo theme cho khách hàng mới
 
-1. Chạy `new-theme` với màu thương hiệu.
+1. Chạy `new-theme` với màu thương hiệu. Theme làm riêng cho một khách không đặt `selectable`; chỉ theme chung cho mọi khách mới đặt `"selectable": true` (0.22.0).
    - Mặc định theme mới kế thừa `default` (kính). Muốn kiểu phẳng thì thêm `--style flat` (kế thừa `classic`), kiểu mềm thì `--style soft` (kế thừa `pulso`).
    - Công cụ tự suy ra cho cả 2 chế độ: `primary`, `primary-hi` (đỉnh gradient), `primary-hover`, `primary-fg`, `primary-soft`, `primary-text`, `focus`, `glow`, `chart-1` và `primary-fill`, sao cho đạt mọi cặp tương phản.
 2. Màu thương hiệu quá sáng (vàng, xanh lá mạ) sẽ bị làm đậm lên ở chế độ sáng, để nút và vòng focus vẫn nhìn rõ. Muốn màu sáng xuất hiện thì truyền màu đó vào `--accent`.
@@ -128,7 +129,7 @@ Sidebar luôn có **đủ các vùng**. Mở một trang không bao giờ làm m
 
 ```
 .s-sidebar
-  .s-brand                 logo (hoặc button.s-switcher: sản phẩm đang mở + popover chọn sản phẩm khác)
+  .s-brand                 chữ cái + tên, hoặc logo của khách hàng (.s-brand--logo, 0.22.0) (hoặc button.s-switcher: sản phẩm đang mở + popover chọn sản phẩm khác)
   nav.s-nav                (motion.mjs → pill() vẽ highlight trượt)
     .s-nav-section         Chung: Trang chủ, Chờ duyệt (n), Thông báo
     .s-nav-section.s-nav-product   mỗi sản phẩm một section (0.19.0); chỉ có 1 sản phẩm thì một .s-nav-section thường

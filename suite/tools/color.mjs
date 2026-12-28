@@ -145,6 +145,13 @@ export function deriveBrand(primaryHex, mode, ctx, target = 4.6) {
   return out;
 }
 
+/** The colour itself when it passes on `background`; otherwise darker (light mode) or lighter (dark mode) until it does with a margin. */
+export function readableOn(hex, background, mode, min = 4.5, target = 4.6) {
+  if (contrast(hex, background) >= min) return hex;
+  const { L, C, H } = hexToOklch(hex);
+  return walk(L, C, H, mode === 'light' ? -1 : +1, (candidate) => contrast(candidate, background) >= target);
+}
+
 /** Moves a colour's OKLCH lightness by `dL` (positive = lighter), keeping hue and chroma where sRGB allows. */
 export function shiftLightness(hex, dL) {
   const { L, C, H } = hexToOklch(hex);

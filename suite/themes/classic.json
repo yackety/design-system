@@ -2,6 +2,7 @@
   "id": "classic",
   "name": "Classic (phẳng)",
   "description": "Kiểu phẳng: trung tính lạnh, xanh dương, bo góc nhỏ, không kính. Gốc của các theme phẳng (civic, evergreen).",
+  "selectable": true,
   "extends": null,
   "style": "flat",
   "defaultMode": "light",
