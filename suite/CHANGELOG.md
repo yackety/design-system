@@ -4,6 +4,11 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.25.0] — 2026-12-28
+
+### Added
+- `.s-color`: ô chọn màu, gồm ô màu của trình duyệt (`.s-color__well`) và ô gõ mã bên cạnh. `.is-empty` khi chưa chọn màu. `.s-swatch`: chấm màu nhỏ trong dòng chữ. Dùng ở trang cài đặt "Logo và giao diện".
+
 ## [0.24.0] — 2026-12-28
 
 ### Added
