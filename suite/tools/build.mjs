@@ -67,6 +67,7 @@ function resolve(id, seen = []) {
     id: raw.id ?? id,
     name: raw.name ?? id,
     description: raw.description ?? '',
+    selectable: raw.selectable === true, // never inherited: a customer's theme stays out of other customers' lists
     extends: raw.extends ?? null,
     style,
     defaultMode: raw.defaultMode ?? parent?.defaultMode ?? 'light',
@@ -262,7 +263,7 @@ function build() {
   writeFileSync(join(dist, 'document.css'), documentCss(defaultTheme));
 
   const index = themes.map(({ t, v }) => ({
-    id: t.id, name: t.name, description: t.description, extends: t.extends, style: t.style, defaultMode: t.defaultMode,
+    id: t.id, name: t.name, description: t.description, selectable: t.selectable, extends: t.extends, style: t.style, defaultMode: t.defaultMode,
     density: t.density, brand: t.brand, theme: t.theme, components: t.components, modes: t.modes, derived: t.derived, contrast: v.results,
   }));
   writeFileSync(join(dist, 'tokens.json'), JSON.stringify({ version: pkg.version, base, themes: index }, null, 2));

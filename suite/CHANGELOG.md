@@ -4,6 +4,13 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.22.0] — 2026-12-28
+
+### Added
+- Logo của khách hàng: `.s-brand__logo` thay chữ cái và tên trong `.s-brand` (kèm `.s-brand--logo`) và `.s-auth__brand`; `.s-brand__mark--image` cho biểu tượng vuông, hiện khi sidebar thu gọn; `.s-brand__logo--plate` đặt nền trắng dưới logo không có bản cho nền tối. Ảnh ngang, vuông hay dọc đều giữ tỉ lệ.
+- `.s-doc__logo`: logo ở đầu phần bên bán của giấy tờ, tối đa 60 × 18 mm. Giấy tờ không có logo: không đổi.
+- Theme có trường `selectable`: `true` thì khách hàng được tự chọn (`default`, `classic`, `civic`). Không kế thừa theo `extends`, mặc định `false`, nên theme làm riêng cho một khách không lộ ra cho khách khác. Có trong `dist/tokens.json`.
+
 ## [0.21.0] — 2026-12-25
 
 ### Added

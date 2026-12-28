@@ -2,6 +2,7 @@
   "id": "default",
   "name": "Suite (Halvo)",
   "description": "Theme mặc định, dựng từ ngôn ngữ thiết kế Halvo: kính trên nền có chiều sâu, một màu teal cho thứ đang bật hoặc là hành động chính, bo góc lớn lồng nhau, mặc định chế độ tối. Bề mặt chứa dữ liệu gần đặc và không blur; kính có blur chỉ dùng cho sidebar, topbar, lớp nổi và card dashboard.",
+  "selectable": true,
   "extends": null,
   "style": "glass",
   "defaultMode": "dark",

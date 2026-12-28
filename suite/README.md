@@ -81,7 +81,7 @@ Token có alpha được chồng lên "ground" của nó trước khi đo tươn
 
 ## 4. Tạo theme cho khách hàng mới
 
-1. Chạy `new-theme` với màu thương hiệu.
+1. Chạy `new-theme` với màu thương hiệu. Theme làm riêng cho một khách không đặt `selectable`; chỉ theme chung cho mọi khách mới đặt `"selectable": true` (0.22.0).
    - Mặc định theme mới kế thừa `default` (kính). Muốn kiểu phẳng thì thêm `--style flat` (kế thừa `classic`), kiểu mềm thì `--style soft` (kế thừa `pulso`).
    - Công cụ tự suy ra cho cả 2 chế độ: `primary`, `primary-hi` (đỉnh gradient), `primary-hover`, `primary-fg`, `primary-soft`, `primary-text`, `focus`, `glow`, `chart-1` và `primary-fill`, sao cho đạt mọi cặp tương phản.
 2. Màu thương hiệu quá sáng (vàng, xanh lá mạ) sẽ bị làm đậm lên ở chế độ sáng, để nút và vòng focus vẫn nhìn rõ. Muốn màu sáng xuất hiện thì truyền màu đó vào `--accent`.
@@ -128,7 +128,7 @@ Sidebar luôn có **đủ các vùng**. Mở một trang không bao giờ làm m
 
 ```
 .s-sidebar
-  .s-brand                 logo (hoặc button.s-switcher: sản phẩm đang mở + popover chọn sản phẩm khác)
+  .s-brand                 chữ cái + tên, hoặc logo của khách hàng (.s-brand--logo, 0.22.0) (hoặc button.s-switcher: sản phẩm đang mở + popover chọn sản phẩm khác)
   nav.s-nav                (motion.mjs → pill() vẽ highlight trượt)
     .s-nav-section         Chung: Trang chủ, Chờ duyệt (n), Thông báo
     .s-nav-section.s-nav-product   mỗi sản phẩm một section (0.19.0); chỉ có 1 sản phẩm thì một .s-nav-section thường
