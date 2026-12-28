@@ -4,6 +4,11 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.23.0] — 2026-12-28
+
+### Added
+- `.s-logo-well`: ô xem logo đã tải lên, luôn trên nền trắng, hoặc nền tối với `--dark`, không đổi theo chế độ sáng tối của trang. `--sm` cho ô trong bảng. Dùng ở trang cài đặt "Logo và giao diện".
+
 ## [0.22.0] — 2026-12-28
 
 ### Added
