@@ -4,6 +4,12 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.26.0] — 2026-12-29
+
+### Added
+- `.s-topbar__search`: nút tìm kiếm trên topbar từ 1024px, trông như ô nhập, mở hộp tìm. Từ 1024px đến 1279px chỉ có icon và phím tắt. Dưới 1024px ẩn.
+- `.s-command`: hộp tìm (thêm vào `.s-dialog`), gồm `__search`, `__input`, `__list` và `.s-option` có `__label`, `__place`. Con trỏ luôn ở ô nhập, phím mũi tên đổi `.is-active`. Dưới 768px là bottom sheet như mọi dialog.
+
 ## [0.25.1] — 2026-12-28
 
 ### Fixed

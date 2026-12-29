@@ -408,6 +408,13 @@
           <div class="s-popover" style="position:static">
             <div class="s-listbox__empty">Không có kết quả</div>
           </div>
+          <div class="s-dialog s-command" style="display:flex; margin:0">
+            <div class="s-command__search"><svg class="s-ico"><use href="#i-search"/></svg><input class="s-command__input" placeholder="Tìm trang, mục cài đặt" aria-label="Tìm trang"><kbd class="s-kbd">Esc</kbd></div>
+            <div class="s-command__list" role="listbox" aria-label="Kết quả">
+              <div class="s-option is-active" role="option" aria-selected="true"><svg class="s-ico"><use href="#i-users"/></svg><span class="s-command__label">Nhân viên</span><span class="s-command__place">HRM</span></div>
+              <div class="s-option" role="option" aria-selected="false"><svg class="s-ico"><use href="#i-menu"/></svg><span class="s-command__label">Loại nghỉ phép</span><span class="s-command__place">Cài đặt › HRM</span></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -562,11 +569,12 @@
       </section>
 
       <section id="navigation" class="s-stack">
-        <div class="s-section-label">Topbar desktop (từ 1024px): breadcrumb trong topbar, chuông, chọn pháp nhân, avatar. Dưới 1024px breadcrumb ẩn và hiện tên trang.</div>
+        <div class="s-section-label">Topbar desktop (từ 1024px): breadcrumb trong topbar, tìm kiếm, chuông, chọn pháp nhân, avatar. Dưới 1024px breadcrumb ẩn và hiện tên trang.</div>
         <header class="s-topbar" style="position:static">
           <nav class="s-breadcrumb" aria-label="Breadcrumb"><a href="#navigation">Cài đặt</a><span aria-hidden="true">›</span><span>Tổ chức — sơ đồ đơn vị của công ty dùng để kiểm tra cắt chữ khi tên trang dài</span></nav>
           <div class="s-topbar__title">Tổ chức</div>
           <div class="s-topbar__spacer"></div>
+          <button type="button" class="s-topbar__search" aria-haspopup="dialog"><svg class="s-ico"><use href="#i-search"/></svg><span>Tìm trang, mục cài đặt</span><kbd class="s-kbd">Ctrl K</kbd></button>
           <button class="s-btn s-btn--ghost s-btn--icon" type="button" aria-label="Thông báo"><svg class="s-ico"><use href="#i-bell"/></svg></button>
           <div style="flex:none; width:14rem"><button type="button" class="s-select" aria-haspopup="listbox" aria-expanded="false"><span class="s-select__value">Công ty TNHH Demo</span></button></div>
           <button class="s-user-menu" type="button" aria-haspopup="menu" aria-expanded="false">
