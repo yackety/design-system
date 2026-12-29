@@ -168,6 +168,7 @@ Sidebar luôn có **đủ các vùng**. Mở một trang không bao giờ làm m
 - Có `.s-bottom-nav__more` thì nút ☰ trên topbar tự ẩn. Từ 768px đến 1023px không có thanh tab, nên ☰ vẫn hiện.
 - `.s-topbar__back` (nút icon quay lại) chỉ hiện dưới 1024px, ở trang chi tiết, và thay chỗ của ☰.
 - Từ 1024px, breadcrumb nằm **trong topbar** (`.s-topbar .s-breadcrumb`): một dòng, mục cuối đậm và cắt bằng "…" khi dài. `.s-topbar__title` ẩn khi topbar có breadcrumb. Dưới 1024px breadcrumb trong topbar ẩn và topbar hiện tên trang. `.s-breadcrumb` trong page head chỉ dùng cho trang không có topbar.
+- Từ 1024px topbar có `button.s-topbar__search` (icon, chữ, `.s-kbd`), sau `.s-topbar__spacer` và trước chuông. Nút mở `dialog.s-dialog.s-command`.
 - Topbar không chứa nút chữ. Dưới 1024px, đổi pháp nhân nằm trong menu của `button.s-user-menu`. Từ 1024px, đổi pháp nhân là một `.s-select` trên topbar, sau chuông và trước avatar. Menu avatar là `.s-menu` có `.s-menu__head` (avatar, tên, email, và tên pháp nhân) ở trên cùng. Dưới 768px nút chỉ còn avatar. Chỉ một pháp nhân thì không hiện bộ chọn.
 
 **Từ 1024px:**

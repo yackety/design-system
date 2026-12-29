@@ -59,3 +59,24 @@
 @media (pointer: coarse) {
   .s-option { min-height: var(--touch-min); }
 }
+
+/* ---------- command dialog ----------
+   dialog.s-dialog.s-command: a search box, then options that go somewhere (find a page, Ctrl+K). The focus stays in the box
+   (role=combobox); arrows move .is-active, which is also aria-selected, so the tick of a chosen option is off here. */
+.s-dialog.s-command { margin-top: min(14dvh, 140px); max-height: min(70dvh, 560px); }
+.s-command__search { display: flex; align-items: center; gap: var(--space-3); flex: none; padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--border); }
+.s-command__search > .s-ico { flex: none; color: var(--muted); }
+.s-command__search > .s-kbd { flex: none; }
+/* The box has no frame of its own: the caret and the line under it, in the focus colour, show the focus. */
+.s-command__search:focus-within { border-bottom-color: var(--focus); box-shadow: 0 1px 0 0 var(--focus); }
+.s-command__input { flex: 1; min-width: 0; min-height: var(--touch-min); padding: 0; border: 0; outline: 0; background: none; color: var(--fg); font: inherit; font-size: var(--fs-lg); }
+.s-command__input::placeholder { color: var(--muted); opacity: 1; }
+.s-command__list { flex: 1 1 auto; min-height: 0; margin: 0; padding: var(--space-2); overflow-y: auto; }
+.s-command__list .s-option { min-height: var(--touch-min); scroll-margin: var(--space-2); }
+.s-command__list .s-option > .s-ico { flex: none; color: var(--muted); }
+.s-command__list .s-option[aria-selected="true"]::after { content: none; }
+.s-command__label { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s-command__place { flex: 0 2 auto; min-width: 0; margin-left: auto; padding-left: var(--space-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: var(--fs-sm); font-weight: var(--body-fw); }
+@media (max-width: 767px) {
+  .s-dialog.s-command { margin-top: auto; max-height: 92dvh; }
+}
