@@ -67,6 +67,8 @@
       <span class="s-switcher__text"><b>Suite</b><small>Design system · 0.4</small></span>
       <svg class="s-ico s-ico--sm"><use href="#i-chevron"/></svg>
     </button>
+    <button type="button" class="s-sidebar__toggle" id="railToggle" aria-label="Thu gọn" aria-pressed="false" title="Thu gọn"><svg class="s-ico s-ico--sm" style="transform:rotate(90deg)"><use href="#i-chevron"/></svg></button>
+    <div class="s-sidebar__scroll">
     <nav class="s-nav" id="sideNav" aria-label="Mục lục">
       <div class="s-nav-section">
         <a class="s-nav-item" href="#tokens" aria-current="page"><svg class="s-ico"><use href="#i-house"/></svg><span class="s-nav-item__label">Tổng quan</span></a>
@@ -119,6 +121,7 @@
         <a class="s-nav-item" href="#new-theme"><svg class="s-ico"><use href="#i-clock"/></svg><span class="s-nav-item__label">Tạo theme mới</span></a>
       </div>
     </nav>
+    </div>
   </aside>
   <div class="s-scrim" id="scrim"></div>
 
@@ -871,6 +874,11 @@ provideRouter(routes, withViewTransitions({ skipInitialTransition: true }))
   userBtn.addEventListener('click', function (e) { e.stopPropagation(); setUserMenu(userMenu.hidden); });
   document.addEventListener('click', function (e) { if (!userMenu.hidden && !userMenu.contains(e.target)) setUserMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMenu(false); setUserMenu(false); } });
+  document.getElementById('railToggle').addEventListener('click', function () {
+    var on = document.getElementById('shell').classList.toggle('s-shell--rail');
+    this.setAttribute('aria-pressed', String(on));
+    this.firstElementChild.style.transform = on ? 'rotate(-90deg)' : 'rotate(90deg)';
+  });
   document.querySelectorAll('.s-sidebar a, .s-bottom-nav a').forEach(function (a) {
     a.addEventListener('click', function () {
       setMenu(false);

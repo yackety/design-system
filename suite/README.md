@@ -130,6 +130,8 @@ Sidebar luôn có **đủ các vùng**. Mở một trang không bao giờ làm m
 ```
 .s-sidebar
   .s-brand                 chữ cái + tên, hoặc logo của khách hàng (.s-brand--logo, 0.22.0) (hoặc button.s-switcher: sản phẩm đang mở + popover chọn sản phẩm khác)
+  button.s-sidebar__toggle  thu gọn thành rail: nút tròn trên mép phải, từ 1024px (0.27.0)
+  .s-sidebar__scroll       bọc nav.s-nav: chỉ menu cuộn, logo và chân sidebar đứng yên (0.27.0)
   nav.s-nav                (motion.mjs → pill() vẽ highlight trượt)
     .s-nav-section         Chung: Trang chủ, Chờ duyệt (n), Thông báo
     .s-nav-section.s-nav-product   mỗi sản phẩm một section (0.19.0); chỉ có 1 sản phẩm thì một .s-nav-section thường
