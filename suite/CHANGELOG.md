@@ -4,6 +4,12 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.27.0] — 2026-12-30
+
+### Added
+- `.s-sidebar__scroll`: bọc quanh `nav.s-nav` để chỉ menu cuộn, logo và chân sidebar đứng yên. Không dùng thì cả sidebar cuộn như trước.
+- `.s-sidebar__toggle`: nút tròn thu gọn sidebar, nằm trên mép phải, ngang hàng logo. Chỉ hiện từ 1024px.
+
 ## [0.26.0] — 2026-12-29
 
 ### Added
