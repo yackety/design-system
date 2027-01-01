@@ -24,7 +24,7 @@ const MODE_NAMES = [...COLOR_NAMES, ...PAINT_NAMES, ...contract.modeTokens.map((
 const THEME_NAMES = contract.themeTokens.map((t) => t.name);
 const COMPONENT_NAMES = contract.componentTokens.map((t) => t.name);
 const STYLES = Object.fromEntries(Object.entries(base.styles).filter(([k]) => !k.startsWith('$')));
-const COMPONENT_FILES = ['base', 'button', 'form', 'card', 'badge', 'alert', 'tabs', 'table', 'dialog', 'toast', 'shell', 'auth', 'misc', 'listbox', 'list', 'calendar', 'upload', 'stepper', 'filter', 'board', 'doc', 'extra', 'motion', 'print'];
+const COMPONENT_FILES = ['base', 'button', 'form', 'card', 'badge', 'alert', 'tabs', 'table', 'dialog', 'toast', 'shell', 'auth', 'misc', 'listbox', 'list', 'calendar', 'upload', 'stepper', 'filter', 'board', 'doc', 'extra', 'chart', 'motion', 'print'];
 // dist/document.css: documents rendered outside the app. document.css is not part of components.css.
 const DOCUMENT_FILES = ['document', 'doc', 'print'];
 

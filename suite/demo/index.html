@@ -677,6 +677,18 @@ provideRouter(routes, withViewTransitions({ skipInitialTransition: true }))
           </div>
         </div>
         <div class="s-card">
+          <div class="s-card__head"><div class="s-card__title">Biểu đồ</div></div>
+          <div class="s-card__body s-stack">
+            <ul class="s-legend"><li><span class="s-key s-series-1"></span>YouTube</li><li><span class="s-key s-series-2"></span>Fanpage</li></ul>
+            <div class="s-chart"><svg viewBox="0 0 400 120" role="img" aria-label="Lượt xem">
+              <line class="s-chart__grid" x1="0" x2="400" y1="110" y2="110"/><line class="s-chart__grid" x1="0" x2="400" y1="60" y2="60"/>
+              <path class="s-chart__line s-series-1" d="M0 90L100 60L200 70L300 30L396 20"/><path class="s-chart__line s-series-2" d="M0 100L100 95L200 80L300 85L396 70"/>
+              <circle class="s-chart__dot s-series-1" cx="396" cy="20" r="4"/><circle class="s-chart__dot s-series-2" cx="396" cy="70" r="4"/>
+            </svg></div>
+            <ul class="s-bars"><li class="s-bars__row s-series-1"><span class="s-bars__label">YouTube</span><span class="s-bars__value">1.284</span><span class="s-bars__track"><span class="s-bars__bar" style="width:100%"></span></span></li><li class="s-bars__row s-series-2"><span class="s-bars__label">Fanpage</span><span class="s-bars__value">640</span><span class="s-bars__track"><span class="s-bars__bar" style="width:50%"></span></span></li></ul>
+          </div>
+        </div>
+        <div class="s-card">
           <div class="s-card__head"><div class="s-card__title">Launcher</div></div>
           <div class="s-card__body">
             <div class="s-launcher s-motion-rise">
