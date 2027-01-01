@@ -4,6 +4,14 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.28.0] — 2027-01-01
+
+### Added
+- `.s-chart`: khung biểu đồ cho `<svg>` do app vẽ, gồm `__grid`, `__axis`, `__line`, `__area`, `__dot`, `__cross` và `__tip` (hộp số khi rê chuột).
+- `.s-series-1` … `.s-series-6`: màu của một chuỗi dữ liệu, lấy từ `chart-1` … `chart-6`. Màu đi theo đối tượng, không theo thứ hạng. Chữ không dùng màu này.
+- `.s-legend`, `.s-key`: chú giải và vạch màu cạnh tên chuỗi.
+- `.s-bars`: danh sách thanh ngang, tên ở trên, số ở bên phải.
+
 ## [0.27.0] — 2026-12-30
 
 ### Added

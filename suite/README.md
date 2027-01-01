@@ -148,6 +148,8 @@ Sidebar luôn có **đủ các vùng**. Mở một trang không bao giờ làm m
   với bàn phím và trình đọc màn hình. Ô sản phẩm dùng `.s-product-tile--xs`.
 - Desktop thu gọn thành rail (chỉ icon) bằng `.s-shell--rail`. Trong rail, đầu section chỉ còn ô sản phẩm làm vạch phân cách; app mở
   trang đầu của sản phẩm thay vì mở section tại chỗ.
+- Biểu đồ (0.28.0): `.s-chart` bọc `<svg>` app vẽ, `.s-bars` là danh sách thanh ngang. Mỗi chuỗi có một lớp `.s-series-1` … `.s-series-6` giữ nguyên khi lọc;
+  từ hai chuỗi trở lên phải có `.s-legend`, và luôn có cách xem số bằng bảng. Chữ không dùng màu của chuỗi.
 - Trang dạng cây (tổ chức, danh mục) dùng `.s-split`:
   - Bên trái: `.s-tree` (`role="tree"`, `aria-level`, `aria-expanded`, `aria-selected`).
   - Bên phải: card chi tiết.
