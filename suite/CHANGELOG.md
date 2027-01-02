@@ -4,6 +4,11 @@ Mọi thay đổi của Suite design system, mới nhất ở trên. Ghi thay đ
 
 ## [Unreleased]
 
+## [0.28.1] — 2027-01-01
+
+### Fixed
+- `.s-kpi__delta` không có `--up`, `--down` thì thẳng hàng với con số phía trên. Trước đây lùi vào 8px dù không có nền màu.
+
 ## [0.28.0] — 2027-01-01
 
 ### Added
